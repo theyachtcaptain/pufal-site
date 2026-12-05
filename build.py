@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """Builds the static pages for aaronpufal.com into ./public.
 
+Naming rules for this site (from the You Are Family book project):
+- The Gulf principal Aaron worked for is never named, and his yacht is never named.
+  Say "an Emirati sheikh" and "the yacht". Do not use the word "royal" for that family.
+- Only people the book treats as public are named here. When unsure, leave the name out.
+- Do not say he was "recruited" at the embassy.
+
+
 Edit the content below, run `python3 build.py`, commit and push.
 Cloudflare publishes whatever is in ./public.
 """
@@ -100,7 +107,7 @@ PERSON = {
     "name": "Aaron Pufal",
     "url": f"{SITE}/",
     "jobTitle": "Author",
-    "description": "Nonfiction author, former superyacht captain, rally master of the ADV Cannonball Rally and host of the ADV Cannonball Podcast.",
+    "description": "Nonfiction author, former yacht captain, rally master of the ADV Cannonball Rally and host of the ADV Cannonball Podcast.",
     "sameAs": [
         "https://www.advcannonball.com/aaron-pufal",
         AMAZON,
@@ -134,7 +141,7 @@ BOOK_YAF = {
     "url": f"{SITE}/you-are-family/",
     "inLanguage": "en",
     "genre": ["Memoir", "Nonfiction"],
-    "description": "A memoir of 25 years as a yacht captain, estate manager and fixer for billionaires and royalty. Target release: spring 2027.",
+    "description": "A memoir of 25 years as a yacht captain, estate manager, and fixer for the ultra rich. Target release: spring 2027.",
     "workExample": [
         {"@type": "Book", "bookFormat": "https://schema.org/Paperback", "isbn": "9781067377342"},
         {"@type": "Book", "bookFormat": "https://schema.org/Hardcover", "isbn": "9781067377359"},
@@ -230,7 +237,7 @@ home = f"""
     <h1>Aaron Pufal</h1>
     <p class="lead">Nonfiction author. He wrote the award winning <a href="/chasing-legends/">Chasing Legends</a>, and his memoir <a href="/you-are-family/">You Are Family</a> arrives in spring 2027.</p>
     <ul class="hero-facts">
-      <li><strong>25 years at sea</strong>Yacht captain and fixer for billionaires and royalty</li>
+      <li><strong>25 years at sea</strong>Yacht captain, estate manager, and fixer for the ultra rich</li>
       <li><strong>ADV Cannonball</strong>Founder and rally master of the coast to coast motorcycle rally</li>
       <li><strong>100 hours, 17 minutes</strong>Electric motorcycle Cannonball record, Manhattan to Redondo Beach</li>
     </ul>
@@ -373,9 +380,9 @@ yaf = f"""
   <div class="wrap book">
     {cover("yaf", YAF_TITLE, YAF_SUB, alt_style=True, eager=True)}
     <div class="body">
-      <p>For 25 years Aaron Pufal worked as a yacht captain, estate manager and fixer for billionaires and royalty. The people who employed him had a phrase for their staff: you are family.</p>
+      <p>For 25 years Aaron Pufal worked as a yacht captain, estate manager, and fixer for the ultra rich. The people who employed him had a phrase for their staff: you are family.</p>
       <p>This memoir is about what that phrase is used for. It follows the work from Fort Lauderdale to the Middle East and back, through the households of the ultra rich, where loyalty is expected and information about everyone is quietly kept.</p>
-      <p>It also recounts a recruitment by a handler inside the American embassy in Abu Dhabi, supply runs into Ukraine, and a yacht capsize in 2014.</p>
+      <p>It also recounts the day inside the American embassy in Abu Dhabi when he was told to cooperate with the agency or his visa would never come, and what followed.</p>
       <p>You Are Family is the follow up to <a href="/chasing-legends/">Chasing Legends</a>.</p>
       <div class="actions">
         <a class="btn" href="/contact/">Media and advance copy requests</a>
@@ -432,8 +439,8 @@ about = f"""
   <div class="wrap split">
     <h2 id="sea-h">At sea</h2>
     <div class="prose">
-      <p>Before the books, Aaron spent more than two decades as a professional yacht captain for billionaires, royals and heads of state. The work took him from Fort Lauderdale to the Middle East, where he captained the 120 foot yacht Shelelia for two years for Crown Prince Sheikh Mohamed in the United Arab Emirates.</p>
-      <p>In 2011, at the helm of the Marlow 61 Immunolin off Hilton Head, South Carolina, he helped rescue five people and two dogs from the burning motor yacht Final Act. No one was hurt. <a href="https://uk.boats.com/on-the-water/fire-at-sea-crew-rescued-from-burning-boat/" rel="noopener">boats.com reported on the rescue</a>.</p>
+      <p>Before the books, Aaron spent more than two decades as a professional yacht captain, estate manager, and fixer for some of the wealthiest families in the world. The work took him from Fort Lauderdale to the Middle East, where he spent two years in Dubai as captain of an Emirati sheikh's yacht.</p>
+      <p>In 2011, off Hilton Head, South Carolina, he helped rescue five people from the burning motor yacht Final Act. No one was hurt. <a href="https://uk.boats.com/on-the-water/fire-at-sea-crew-rescued-from-burning-boat/" rel="noopener">boats.com reported on the rescue</a>.</p>
     </div>
   </div>
 </section>
@@ -492,7 +499,7 @@ about = f"""
 </section>
 """
 page("/about/", "About Aaron Pufal | Author, Yacht Captain, ADV Cannonball Rally Master",
-     "Biography of Aaron Pufal: author of Chasing Legends and You Are Family, former superyacht captain, founder of the ADV Cannonball Rally and holder of the electric motorcycle Cannonball record.",
+     "Biography of Aaron Pufal: author of Chasing Legends and You Are Family, former yacht captain, founder of the ADV Cannonball Rally and holder of the electric motorcycle Cannonball record.",
      about,
      [dict(PERSON, **{"@type": "Person"}), {"@type": "ProfilePage", "url": f"{SITE}/about/", "mainEntity": {"@id": f"{SITE}/#aaron-pufal"}}, crumbs("About", "/about/")],
      og_type="profile", og_image_key="author")
