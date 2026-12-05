@@ -144,7 +144,8 @@ BOOK_YAF = {
     "url": f"{SITE}/you-are-family/",
     "inLanguage": "en",
     "genre": ["Memoir", "Nonfiction"],
-    "description": "A memoir of 25 years as a yacht captain, estate manager, and fixer for billionaires and an Emirati royal family. Target release: spring 2027.",
+    "datePublished": "2026-12-15",
+    "description": "A memoir of 25 years as a yacht captain, estate manager, and fixer for billionaires and an Emirati royal family. Release date: December 15, 2026.",
     "workExample": [
         {"@type": "Book", "bookFormat": "https://schema.org/Paperback", "isbn": "9781067377342"},
         {"@type": "Book", "bookFormat": "https://schema.org/Hardcover", "isbn": "9781067377359"},
@@ -238,7 +239,7 @@ home = f"""
 <div class="hero">
   <div class="wrap">
     <h1>Aaron Pufal</h1>
-    <p class="lead">Nonfiction author. He wrote the award winning <a href="/chasing-legends/">Chasing Legends</a>, and his memoir <a href="/you-are-family/">You Are Family</a> arrives in spring 2027.</p>
+    <p class="lead">Nonfiction author. He wrote the award winning <a href="/chasing-legends/">Chasing Legends</a>, and his memoir <a href="/you-are-family/">You Are Family</a> arrives on December 15, 2026.</p>
     <ul class="hero-facts">
       <li><strong>25 years at sea</strong>Yacht captain and fixer for billionaires and royalty</li>
       <li><strong>ADV Cannonball</strong>Founder and rally master of the coast to coast motorcycle rally</li>
@@ -268,7 +269,7 @@ home = f"""
     <article class="book">
       <a href="/you-are-family/" aria-hidden="true" tabindex="-1">{cover("yaf", YAF_TITLE, YAF_SUB, alt_style=True)}</a>
       <div class="body">
-        <p class="status">Coming spring 2027</p>
+        <p class="status">Coming December 15, 2026</p>
         <h3 class="book-title"><a href="/you-are-family/">{YAF_TITLE}</a></h3>
         <p class="subtitle">{YAF_SUB}</p>
         <p>A memoir of 25 years running yachts and estates for billionaires and a Gulf royal family, and of what it costs to be told you are one of them.</p>
@@ -299,7 +300,7 @@ home = f"""
 </section>
 """
 page("/", "Aaron Pufal | Author of Chasing Legends and You Are Family",
-     "Official site of nonfiction author Aaron Pufal: the award winning Chasing Legends: Motorcycle Stories from the Podcast Trail, and the memoir You Are Family, coming spring 2027.",
+     "Official site of nonfiction author Aaron Pufal: the award winning Chasing Legends: Motorcycle Stories from the Podcast Trail, and the memoir You Are Family, coming December 15, 2026.",
      home,
      [{"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "Aaron Pufal", "publisher": {"@id": f"{SITE}/#aaron-pufal"}, "inLanguage": "en"},
       PERSON, BOOK_CL, BOOK_YAF],
@@ -373,7 +374,7 @@ page("/chasing-legends/", "Chasing Legends: Motorcycle Stories from the Podcast 
 yaf = f"""
 <div class="page-head">
   <div class="wrap">
-    <p class="status">Coming spring 2027</p>
+    <p class="status">Coming December 15, 2026</p>
     <h1>{YAF_TITLE}</h1>
     <p class="sub">{YAF_SUB}</p>
   </div>
@@ -402,7 +403,7 @@ yaf = f"""
         <dt>Title</dt><dd>{YAF_TITLE}: {YAF_SUB}</dd>
         <dt>Author</dt><dd><a href="/about/">Aaron Pufal</a></dd>
         <dt>Category</dt><dd>Memoir, nonfiction</dd>
-        <dt>Release</dt><dd>Target: spring 2027</dd>
+        <dt>Release</dt><dd>December 15, 2026</dd>
         <dt>Paperback</dt><dd>ISBN 978-1-0673773-4-2</dd>
         <dt>Hardcover</dt><dd>ISBN 978-1-0673773-5-9</dd>
         <dt>eBook</dt><dd>ISBN 978-1-0673773-6-6</dd>
@@ -414,7 +415,7 @@ yaf = f"""
 </section>
 """
 page("/you-are-family/", "You Are Family: A Yacht Captain, a Fixer, and a CIA Asset | Aaron Pufal",
-     "You Are Family by Aaron Pufal: a memoir of 25 years as a yacht captain, estate manager, and fixer for billionaires and an Emirati royal family. Coming spring 2027.",
+     "You Are Family by Aaron Pufal: a memoir of 25 years as a yacht captain, estate manager, and fixer for billionaires and an Emirati royal family. Coming December 15, 2026.",
      yaf, [PERSON, BOOK_YAF, crumbs(YAF_TITLE, "/you-are-family/")], og_type="book", og_image_key="yaf")
 
 # ---------------------------------------------------------------- About
@@ -432,7 +433,7 @@ about = f"""
     <div class="prose">
       <h2 id="author-h">Author</h2>
       <p>Aaron Pufal writes nonfiction. His first book, <a href="/chasing-legends/">Chasing Legends: Motorcycle Stories from the Podcast Trail</a>, profiles the riders, writers and filmmakers who shaped adventure motorcycling. It won the National Indie Excellence Award, the IndieReader Discovery Award and the International Impact Book Award, and took first place at The BookFest.</p>
-      <p>His second, <a href="/you-are-family/">You Are Family</a>, is a memoir of 25 years working for the ultra rich. It is due in spring 2027.</p>
+      <p>His second, <a href="/you-are-family/">You Are Family</a>, is a memoir of 25 years working for the ultra rich. It will be released on December 15, 2026.</p>
       <p>He is also at work on a novel that brings together adventure motorcycling and espionage.</p>
     </div>
   </div>
@@ -570,14 +571,14 @@ awards_md = "\n".join(f"- {n}: {r}, {c}" for n, r, c in AWARDS)
 with open(os.path.join(PUB, "llms.txt"), "w") as f:
     f.write(f"""# Aaron Pufal
 
-> Official website of Aaron Pufal, nonfiction author. He wrote Chasing Legends: Motorcycle Stories from the Podcast Trail (out now) and You Are Family: A Yacht Captain, a Fixer, and a CIA Asset Inside the World of the Ultra Rich (target release spring 2027).
+> Official website of Aaron Pufal, nonfiction author. He wrote Chasing Legends: Motorcycle Stories from the Podcast Trail (out now) and You Are Family: A Yacht Captain, a Fixer, and a CIA Asset Inside the World of the Ultra Rich (release date December 15, 2026).
 
 Aaron Pufal spent more than two decades as a professional yacht captain. He is the founder and rally master of the ADV Cannonball Rally, host of the ADV Cannonball Podcast, and in August 2026 rode an electric motorcycle across the United States in 100 hours and 17 minutes.
 
 ## Books
 
 - [Chasing Legends]({SITE}/chasing-legends/): Profiles of the people who shaped adventure motorcycling, including Ted Simon, Elspeth Beard, Charley Boorman and Austin Vince. Paperback and audiobook. Buy: {AMAZON}
-- [You Are Family]({SITE}/you-are-family/): Memoir of 25 years as a yacht captain, estate manager, and fixer for billionaires and an Emirati royal family. Target release spring 2027.
+- [You Are Family]({SITE}/you-are-family/): Memoir of 25 years as a yacht captain, estate manager, and fixer for billionaires and an Emirati royal family. Release date December 15, 2026.
 
 ## Awards for Chasing Legends
 
