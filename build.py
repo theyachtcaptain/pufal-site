@@ -3,7 +3,8 @@
 
 Naming rules for this site (from the You Are Family book project):
 - The Gulf principal Aaron worked for is never named, and his yacht is never named.
-  Say "an Emirati sheikh" and "the yacht". The words "royal" and "royalty" are fine in general;
+  Say "a member of an Emirati royal family" or "an Emirati sheikh", and "the yacht".
+  Working for the royal family is a selling point of the book, so do say it. The words "royal" and "royalty" are fine in general;
   just never name that one boat or specific members of the royal family.
 - Only people the book treats as public are named here. When unsure, leave the name out.
 - Do not say he was "recruited" at the embassy.
@@ -142,7 +143,7 @@ BOOK_YAF = {
     "url": f"{SITE}/you-are-family/",
     "inLanguage": "en",
     "genre": ["Memoir", "Nonfiction"],
-    "description": "A memoir of 25 years as a yacht captain, estate manager, and fixer for billionaires and royalty. Target release: spring 2027.",
+    "description": "A memoir of 25 years as a yacht captain, estate manager, and fixer for billionaires and an Emirati royal family. Target release: spring 2027.",
     "workExample": [
         {"@type": "Book", "bookFormat": "https://schema.org/Paperback", "isbn": "9781067377342"},
         {"@type": "Book", "bookFormat": "https://schema.org/Hardcover", "isbn": "9781067377359"},
@@ -269,7 +270,7 @@ home = f"""
         <p class="status">Coming spring 2027</p>
         <h3 class="book-title"><a href="/you-are-family/">{YAF_TITLE}</a></h3>
         <p class="subtitle">{YAF_SUB}</p>
-        <p>A memoir of 25 years running yachts and estates for some of the wealthiest families in the world, and of what it costs to be told you are one of them.</p>
+        <p>A memoir of 25 years running yachts and estates for billionaires and a Gulf royal family, and of what it costs to be told you are one of them.</p>
         <div class="actions">
           <a class="btn" href="/you-are-family/">About the book</a>
           <a class="btn ghost" href="/contact/">Media and advance copies</a>
@@ -382,7 +383,7 @@ yaf = f"""
     {cover("yaf", YAF_TITLE, YAF_SUB, alt_style=True, eager=True)}
     <div class="body">
       <p>For 25 years Aaron Pufal worked as a yacht captain, estate manager, and fixer for billionaires and royalty. The people who employed him had a phrase for their staff: you are family.</p>
-      <p>This memoir is about what that phrase is used for. It follows the work from Fort Lauderdale to the Middle East and back, through the households of the ultra rich, where loyalty is expected and information about everyone is quietly kept.</p>
+      <p>This memoir is about what that phrase is used for. It follows the work from Fort Lauderdale to Dubai, where he spent two years as captain to a member of an Emirati royal family, and back to the households of America's ultra rich, where loyalty is expected and information about everyone is quietly kept.</p>
       <p>It also recounts the day inside the American embassy in Abu Dhabi when he was told to cooperate with the agency or his visa would never come, and what followed.</p>
       <p>You Are Family is the follow up to <a href="/chasing-legends/">Chasing Legends</a>.</p>
       <div class="actions">
@@ -412,7 +413,7 @@ yaf = f"""
 </section>
 """
 page("/you-are-family/", "You Are Family: A Yacht Captain, a Fixer, and a CIA Asset | Aaron Pufal",
-     "You Are Family by Aaron Pufal: a memoir of 25 years as a yacht captain, estate manager and fixer inside the world of the ultra rich. Coming spring 2027.",
+     "You Are Family by Aaron Pufal: a memoir of 25 years as a yacht captain, estate manager, and fixer for billionaires and an Emirati royal family. Coming spring 2027.",
      yaf, [PERSON, BOOK_YAF, crumbs(YAF_TITLE, "/you-are-family/")], og_type="book", og_image_key="yaf")
 
 # ---------------------------------------------------------------- About
@@ -440,7 +441,7 @@ about = f"""
   <div class="wrap split">
     <h2 id="sea-h">At sea</h2>
     <div class="prose">
-      <p>Before the books, Aaron spent more than two decades as a professional yacht captain for billionaires, royals, and heads of state. The work took him from Fort Lauderdale to the Middle East, where he spent two years in Dubai as captain of an Emirati sheikh's yacht.</p>
+      <p>Before the books, Aaron spent more than two decades as a professional yacht captain for billionaires, royals, and heads of state. The work took him from Fort Lauderdale to the Middle East, where he spent two years in Dubai as captain of the yacht of a member of an Emirati royal family.</p>
       <p>In 2011, off Hilton Head, South Carolina, he helped rescue five people from the burning motor yacht Final Act. No one was hurt. <a href="https://uk.boats.com/on-the-water/fire-at-sea-crew-rescued-from-burning-boat/" rel="noopener">boats.com reported on the rescue</a>.</p>
     </div>
   </div>
@@ -575,7 +576,7 @@ Aaron Pufal spent more than two decades as a professional yacht captain. He is t
 ## Books
 
 - [Chasing Legends]({SITE}/chasing-legends/): Profiles of the people who shaped adventure motorcycling, including Ted Simon, Elspeth Beard, Charley Boorman and Austin Vince. Paperback and audiobook. Buy: {AMAZON}
-- [You Are Family]({SITE}/you-are-family/): Memoir of 25 years as a yacht captain, estate manager and fixer for the ultra rich. Target release spring 2027.
+- [You Are Family]({SITE}/you-are-family/): Memoir of 25 years as a yacht captain, estate manager, and fixer for billionaires and an Emirati royal family. Target release spring 2027.
 
 ## Awards for Chasing Legends
 
