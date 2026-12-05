@@ -1,0 +1,589 @@
+#!/usr/bin/env python3
+"""Builds the static pages for aaronpufal.com into ./public.
+
+Edit the content below, run `python3 build.py`, commit and push.
+Cloudflare publishes whatever is in ./public.
+"""
+import json
+import os
+from datetime import date
+from html import escape
+
+SITE = "https://aaronpufal.com"
+PUB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "public")
+TODAY = date.today().isoformat()
+
+AMAZON = "https://www.amazon.com/dp/1067377301"
+AUDIBLE = "https://www.audible.com/pd/Chasing-Legends-Audiobook/B0GYQ9BGVC"
+RALLY = "https://www.advcannonball.com/"
+PODCAST = "https://www.advcannonball.com/podcast"
+INSTAGRAM = "https://www.instagram.com/ADVCannonball/"
+FACEBOOK = "https://www.facebook.com/groups/advcannonball"
+
+CL_TITLE = "Chasing Legends"
+CL_SUB = "Motorcycle Stories from the Podcast Trail"
+YAF_TITLE = "You Are Family"
+YAF_SUB = "A Yacht Captain, a Fixer, and a CIA Asset Inside the World of the Ultra Rich"
+
+IMAGES = {
+    "cl": ("chasing-legends-book-cover", "Cover of Chasing Legends: Motorcycle Stories from the Podcast Trail by Aaron Pufal"),
+    "yaf": ("you-are-family-book-cover", "Cover of You Are Family by Aaron Pufal"),
+    "author": ("aaron-pufal-author", "Aaron Pufal, author of Chasing Legends and You Are Family"),
+}
+
+AWARDS = [
+    ("National Indie Excellence Awards", "Winner", "New Non-Fiction"),
+    ("The BookFest Awards", "First Place", "Non-Fiction"),
+    ("IndieReader Discovery Awards", "Winner", "Sports"),
+    ("International Impact Book Awards", "Winner", "Biographies and Memoirs"),
+    ("Nonfiction Authors Association", "Silver", "Non-Fiction"),
+    ("Pacific Book Awards", "Runner-Up", "Non-Fiction"),
+]
+
+PRESS = [
+    ("Motorcycle News", "Recommended reading list", "https://www.motorcyclenews.com/bike-kit/accessories/more-motorcycle-book-reviews/"),
+    ("ADVrider", "Book feature", "https://advrider.com/new-book-chasing-legends-with-adv-conversations"),
+    ("Men's Insider", "Author feature", "https://mensinsider.com/chasing-legends-aaron-pufal-and-the-power-of-persistence"),
+]
+
+PROFILES = [
+    "Ted Simon", "Elspeth Beard", "Charley Boorman", "Austin Vince",
+    "Sam Manicom", "Claudio von Planta", "Lyndon and Robin Poskitt",
+    "Sterling Noren", "Mark Richardson", "Joey Evans", "Jeremy Kroeker",
+    "Beau Earnest", "The Blood Bikers", "The 59 Club",
+]
+
+
+def find_image(key):
+    stem, alt = IMAGES[key]
+    for ext in ("webp", "jpg", "png"):
+        if os.path.exists(os.path.join(PUB, "images", f"{stem}.{ext}")):
+            return f"/images/{stem}.{ext}", alt
+    return None, alt
+
+
+def cover(key, title, sub, alt_style=False, eager=False):
+    src, alt = find_image(key)
+    if src:
+        load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+        return f'<div class="cover has-img"><img src="{src}" alt="{escape(alt)}" width="600" height="900" {load}></div>'
+    cls = "cover alt" if alt_style else "cover"
+    return (f'<div class="{cls}" role="img" aria-label="{escape(alt)}">'
+            f'<div><div class="c-title">{escape(title)}</div><div class="c-sub">{escape(sub)}</div></div>'
+            f'<div class="c-author">Aaron Pufal</div></div>')
+
+
+def portrait():
+    src, alt = find_image("author")
+    if src:
+        return f'<div class="portrait has-img"><img src="{src}" alt="{escape(alt)}" width="800" height="1000"></div>'
+    return '<div class="portrait" role="img" aria-label="Portrait of Aaron Pufal">Author photo to come</div>'
+
+
+def awards_list():
+    items = "".join(
+        f'<li><strong>{escape(n)}</strong><span><span class="result">{escape(r)}</span>, {escape(c)}</span></li>'
+        for n, r, c in AWARDS)
+    return f'<ul class="awards">{items}</ul>'
+
+
+def press_list():
+    items = "".join(
+        f'<li><strong><a href="{u}" rel="noopener">{escape(n)}</a></strong><span>{escape(d)}</span></li>'
+        for n, d, u in PRESS)
+    return f'<ul class="awards">{items}</ul>'
+
+
+PERSON = {
+    "@type": "Person",
+    "@id": f"{SITE}/#aaron-pufal",
+    "name": "Aaron Pufal",
+    "url": f"{SITE}/",
+    "jobTitle": "Author",
+    "description": "Nonfiction author, former superyacht captain, rally master of the ADV Cannonball Rally and host of the ADV Cannonball Podcast.",
+    "sameAs": [
+        "https://www.advcannonball.com/aaron-pufal",
+        AMAZON,
+        INSTAGRAM,
+    ],
+}
+
+BOOK_CL = {
+    "@type": "Book",
+    "@id": f"{SITE}/chasing-legends/#book",
+    "name": f"{CL_TITLE}: {CL_SUB}",
+    "alternateName": CL_TITLE,
+    "author": {"@id": f"{SITE}/#aaron-pufal"},
+    "url": f"{SITE}/chasing-legends/",
+    "inLanguage": "en",
+    "genre": ["Nonfiction", "Motorcycling", "Adventure travel", "Biography"],
+    "description": "Award winning nonfiction: profiles of the riders, writers and filmmakers who shaped adventure motorcycling, drawn from four years of conversations on the ADV Cannonball Podcast.",
+    "award": [f"{n}: {r}, {c}" for n, r, c in AWARDS],
+    "workExample": [
+        {"@type": "Book", "bookFormat": "https://schema.org/Paperback", "isbn": "9781067377304", "url": AMAZON},
+        {"@type": "Audiobook", "bookFormat": "https://schema.org/AudiobookFormat", "url": AUDIBLE},
+    ],
+}
+
+BOOK_YAF = {
+    "@type": "Book",
+    "@id": f"{SITE}/you-are-family/#book",
+    "name": f"{YAF_TITLE}: {YAF_SUB}",
+    "alternateName": YAF_TITLE,
+    "author": {"@id": f"{SITE}/#aaron-pufal"},
+    "url": f"{SITE}/you-are-family/",
+    "inLanguage": "en",
+    "genre": ["Memoir", "Nonfiction"],
+    "description": "A memoir of 25 years as a yacht captain, estate manager and fixer for billionaires and royalty. Target release: spring 2027.",
+    "workExample": [
+        {"@type": "Book", "bookFormat": "https://schema.org/Paperback", "isbn": "9781067377342"},
+        {"@type": "Book", "bookFormat": "https://schema.org/Hardcover", "isbn": "9781067377359"},
+        {"@type": "Book", "bookFormat": "https://schema.org/EBook", "isbn": "9781067377366"},
+        {"@type": "Audiobook", "bookFormat": "https://schema.org/AudiobookFormat", "isbn": "9781067377373"},
+    ],
+}
+
+NAV = [
+    ("/chasing-legends/", "Chasing Legends"),
+    ("/you-are-family/", "You Are Family"),
+    ("/about/", "About"),
+    ("/contact/", "Contact"),
+]
+
+
+def page(path, title, desc, body, graph, og_type="website", og_image_key=None):
+    canonical = SITE + path
+    cur = ' aria-current="page"'
+    nav = "".join(
+        f'<li><a href="{h}"{cur if h == path else ""}>{escape(t)}</a></li>'
+        for h, t in NAV)
+    ld = {"@context": "https://schema.org", "@graph": graph}
+    og_img = ""
+    if og_image_key:
+        src, _ = find_image(og_image_key)
+        if src:
+            og_img = f'<meta property="og:image" content="{SITE}{src}">\n<meta name="twitter:card" content="summary_large_image">'
+    html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{escape(title)}</title>
+<meta name="description" content="{escape(desc)}">
+<meta name="author" content="Aaron Pufal">
+<link rel="canonical" href="{canonical}">
+<meta property="og:site_name" content="Aaron Pufal">
+<meta property="og:type" content="{og_type}">
+<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{escape(desc)}">
+<meta property="og:url" content="{canonical}">
+{og_img}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="/">Aaron Pufal</a>
+    <nav class="site-nav" aria-label="Main"><ul>{nav}</ul></nav>
+  </div>
+</header>
+<main id="main">
+{body}
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p style="margin:0">&copy; {date.today().year} Aaron Pufal. All rights reserved.</p>
+    <ul>
+      <li><a href="{RALLY}" rel="noopener">ADV Cannonball Rally</a></li>
+      <li><a href="{PODCAST}" rel="noopener">ADV Cannonball Podcast</a></li>
+      <li><a href="{INSTAGRAM}" rel="noopener">Instagram</a></li>
+      <li><a href="/contact/">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>
+"""
+    out = os.path.join(PUB, path.strip("/"), "index.html") if path != "/404.html" else os.path.join(PUB, "404.html")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(html)
+
+
+def crumbs(name, path):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Aaron Pufal", "item": f"{SITE}/"},
+        {"@type": "ListItem", "position": 2, "name": name, "item": SITE + path},
+    ]}
+
+
+# ---------------------------------------------------------------- Home
+home = f"""
+<div class="hero">
+  <div class="wrap">
+    <h1>Aaron Pufal</h1>
+    <p class="lead">Nonfiction author. He wrote the award winning <a href="/chasing-legends/">Chasing Legends</a>, and his memoir <a href="/you-are-family/">You Are Family</a> arrives in spring 2027.</p>
+    <ul class="hero-facts">
+      <li><strong>25 years at sea</strong>Yacht captain and fixer for billionaires and royalty</li>
+      <li><strong>ADV Cannonball</strong>Founder and rally master of the coast to coast motorcycle rally</li>
+      <li><strong>100 hours, 17 minutes</strong>Electric motorcycle Cannonball record, Manhattan to Redondo Beach</li>
+    </ul>
+  </div>
+</div>
+
+<section aria-labelledby="books-h">
+  <div class="wrap">
+    <h2 id="books-h">Books</h2>
+    <article class="book">
+      <a href="/chasing-legends/" aria-hidden="true" tabindex="-1">{cover("cl", CL_TITLE, CL_SUB, eager=True)}</a>
+      <div class="body">
+        <p class="status">Out now in paperback and audiobook</p>
+        <h3 class="book-title"><a href="/chasing-legends/">{CL_TITLE}</a></h3>
+        <p class="subtitle">{CL_SUB}</p>
+        <p>Four years of conversations with the people who defined adventure motorcycling, set down in one volume. Ted Simon, Elspeth Beard, Charley Boorman, Austin Vince and more.</p>
+        <p class="muted small">Winner of the National Indie Excellence Award, the IndieReader Discovery Award and the International Impact Book Award.</p>
+        <div class="actions">
+          <a class="btn" href="{AMAZON}" rel="noopener">Buy on Amazon</a>
+          <a class="btn ghost" href="{AUDIBLE}" rel="noopener">Listen on Audible</a>
+          <a class="btn ghost" href="/chasing-legends/">About the book</a>
+        </div>
+      </div>
+    </article>
+    <article class="book">
+      <a href="/you-are-family/" aria-hidden="true" tabindex="-1">{cover("yaf", YAF_TITLE, YAF_SUB, alt_style=True)}</a>
+      <div class="body">
+        <p class="status">Coming spring 2027</p>
+        <h3 class="book-title"><a href="/you-are-family/">{YAF_TITLE}</a></h3>
+        <p class="subtitle">{YAF_SUB}</p>
+        <p>A memoir of 25 years running yachts and estates for some of the wealthiest families in the world, and of what it costs to be told you are one of them.</p>
+        <div class="actions">
+          <a class="btn" href="/you-are-family/">About the book</a>
+          <a class="btn ghost" href="/contact/">Media and advance copies</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="awards-h">
+  <div class="wrap">
+    <h2 id="awards-h">Awards for Chasing Legends</h2>
+    {awards_list()}
+  </div>
+</section>
+
+<section aria-labelledby="about-h">
+  <div class="wrap split">
+    <h2 id="about-h">About the author</h2>
+    <div class="prose">
+      <p>Aaron Pufal spent more than two decades as a professional yacht captain before he founded the ADV Cannonball Rally and its podcast. He writes nonfiction about the people he has met along the way, and about the places that work took him.</p>
+      <div class="actions"><a class="btn ghost" href="/about/">Read the full biography</a></div>
+    </div>
+  </div>
+</section>
+"""
+page("/", "Aaron Pufal | Author of Chasing Legends and You Are Family",
+     "Official site of nonfiction author Aaron Pufal: the award winning Chasing Legends: Motorcycle Stories from the Podcast Trail, and the memoir You Are Family, coming spring 2027.",
+     home,
+     [{"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "Aaron Pufal", "publisher": {"@id": f"{SITE}/#aaron-pufal"}, "inLanguage": "en"},
+      PERSON, BOOK_CL, BOOK_YAF],
+     og_image_key="cl")
+
+# ---------------------------------------------------------------- Chasing Legends
+names = "".join(f"<li>{escape(n)}</li>" for n in PROFILES)
+cl = f"""
+<div class="page-head">
+  <div class="wrap">
+    <p class="status">Out now in paperback and audiobook</p>
+    <h1>{CL_TITLE}</h1>
+    <p class="sub">{CL_SUB}</p>
+  </div>
+</div>
+
+<section aria-label="About the book">
+  <div class="wrap book">
+    {cover("cl", CL_TITLE, CL_SUB, eager=True)}
+    <div class="body">
+      <p>Chasing Legends collects the voices and journeys from the ADV Cannonball Podcast into one volume. It took four years to make.</p>
+      <p>Each chapter profiles a rider, writer or filmmaker who helped shape adventure motorcycling: the people who rode around the world before there was a map for it, and the ones still out there now. The stories are drawn from long conversations recorded for the podcast, and they keep the detail that only a long conversation gets you.</p>
+      <p>It is written for riders, and for anyone who likes true stories about people who went a long way on purpose.</p>
+      <div class="actions">
+        <a class="btn" href="{AMAZON}" rel="noopener">Buy the paperback on Amazon</a>
+        <a class="btn ghost" href="{AUDIBLE}" rel="noopener">Listen on Audible</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="who-h">
+  <div class="wrap split">
+    <h2 id="who-h">Who is in the book</h2>
+    <div>
+      <ul class="names">{names}</ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="cl-awards-h">
+  <div class="wrap">
+    <h2 id="cl-awards-h">Awards</h2>
+    {awards_list()}
+    <h3>Recommended reading</h3>
+    {press_list()}
+  </div>
+</section>
+
+<section aria-labelledby="details-h">
+  <div class="wrap split">
+    <h2 id="details-h">Book details</h2>
+    <div>
+      <dl class="specs">
+        <dt>Title</dt><dd>{CL_TITLE}: {CL_SUB}</dd>
+        <dt>Author</dt><dd><a href="/about/">Aaron Pufal</a></dd>
+        <dt>Category</dt><dd>Nonfiction, motorcycling, adventure travel</dd>
+        <dt>Formats</dt><dd>Paperback, audiobook</dd>
+        <dt>Where to buy</dt><dd><a href="{AMAZON}" rel="noopener">Amazon</a>, <a href="{AUDIBLE}" rel="noopener">Audible</a></dd>
+      </dl>
+      <p class="muted small">Booksellers, libraries and media: <a href="/contact/">get in touch</a>.</p>
+    </div>
+  </div>
+</section>
+"""
+page("/chasing-legends/", "Chasing Legends: Motorcycle Stories from the Podcast Trail | Aaron Pufal",
+     "Chasing Legends by Aaron Pufal: award winning profiles of Ted Simon, Elspeth Beard, Charley Boorman, Austin Vince and the people who shaped adventure motorcycling. Paperback and audiobook.",
+     cl, [PERSON, BOOK_CL, crumbs(CL_TITLE, "/chasing-legends/")], og_type="book", og_image_key="cl")
+
+# ---------------------------------------------------------------- You Are Family
+yaf = f"""
+<div class="page-head">
+  <div class="wrap">
+    <p class="status">Coming spring 2027</p>
+    <h1>{YAF_TITLE}</h1>
+    <p class="sub">{YAF_SUB}</p>
+  </div>
+</div>
+
+<section aria-label="About the book">
+  <div class="wrap book">
+    {cover("yaf", YAF_TITLE, YAF_SUB, alt_style=True, eager=True)}
+    <div class="body">
+      <p>For 25 years Aaron Pufal worked as a yacht captain, estate manager and fixer for billionaires and royalty. The people who employed him had a phrase for their staff: you are family.</p>
+      <p>This memoir is about what that phrase is used for. It follows the work from Fort Lauderdale to the Middle East and back, through the households of the ultra rich, where loyalty is expected and information about everyone is quietly kept.</p>
+      <p>It also recounts a recruitment by a handler inside the American embassy in Abu Dhabi, supply runs into Ukraine, and a yacht capsize in 2014.</p>
+      <p>You Are Family is the follow up to <a href="/chasing-legends/">Chasing Legends</a>.</p>
+      <div class="actions">
+        <a class="btn" href="/contact/">Media and advance copy requests</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="yaf-details-h">
+  <div class="wrap split">
+    <h2 id="yaf-details-h">Book details</h2>
+    <div>
+      <dl class="specs">
+        <dt>Title</dt><dd>{YAF_TITLE}: {YAF_SUB}</dd>
+        <dt>Author</dt><dd><a href="/about/">Aaron Pufal</a></dd>
+        <dt>Category</dt><dd>Memoir, nonfiction</dd>
+        <dt>Release</dt><dd>Target: spring 2027</dd>
+        <dt>Paperback</dt><dd>ISBN 978-1-0673773-4-2</dd>
+        <dt>Hardcover</dt><dd>ISBN 978-1-0673773-5-9</dd>
+        <dt>eBook</dt><dd>ISBN 978-1-0673773-6-6</dd>
+        <dt>Audiobook</dt><dd>ISBN 978-1-0673773-7-3</dd>
+      </dl>
+      <p class="muted small">Preorder links will be posted here when they open.</p>
+    </div>
+  </div>
+</section>
+"""
+page("/you-are-family/", "You Are Family: A Yacht Captain, a Fixer, and a CIA Asset | Aaron Pufal",
+     "You Are Family by Aaron Pufal: a memoir of 25 years as a yacht captain, estate manager and fixer inside the world of the ultra rich. Coming spring 2027.",
+     yaf, [PERSON, BOOK_YAF, crumbs(YAF_TITLE, "/you-are-family/")], og_type="book", og_image_key="yaf")
+
+# ---------------------------------------------------------------- About
+about = f"""
+<div class="page-head">
+  <div class="wrap">
+    <h1>About Aaron Pufal</h1>
+    <p class="sub">Author, former yacht captain, rally master of the ADV Cannonball.</p>
+  </div>
+</div>
+
+<section aria-labelledby="author-h">
+  <div class="wrap split">
+    <div>{portrait()}</div>
+    <div class="prose">
+      <h2 id="author-h">Author</h2>
+      <p>Aaron Pufal writes nonfiction. His first book, <a href="/chasing-legends/">Chasing Legends: Motorcycle Stories from the Podcast Trail</a>, profiles the riders, writers and filmmakers who shaped adventure motorcycling. It won the National Indie Excellence Award, the IndieReader Discovery Award and the International Impact Book Award, and took first place at The BookFest.</p>
+      <p>His second, <a href="/you-are-family/">You Are Family</a>, is a memoir of 25 years working for the ultra rich. It is due in spring 2027.</p>
+      <p>He is also at work on a novel that brings together adventure motorcycling and espionage.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="sea-h">
+  <div class="wrap split">
+    <h2 id="sea-h">At sea</h2>
+    <div class="prose">
+      <p>Before the books, Aaron spent more than two decades as a professional yacht captain for billionaires, royals and heads of state. The work took him from Fort Lauderdale to the Middle East, where he captained the 120 foot yacht Shelelia for two years for Crown Prince Sheikh Mohamed in the United Arab Emirates.</p>
+      <p>In 2011, at the helm of the Marlow 61 Immunolin off Hilton Head, South Carolina, he helped rescue five people and two dogs from the burning motor yacht Final Act. No one was hurt. <a href="https://uk.boats.com/on-the-water/fire-at-sea-crew-rescued-from-burning-boat/" rel="noopener">boats.com reported on the rescue</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="road-h">
+  <div class="wrap split">
+    <h2 id="road-h">On the road</h2>
+    <div class="prose">
+      <p>Aaron first rode a Honda CB750F at 16 in Toronto. He is the founder and rally master of the <a href="{RALLY}" rel="noopener">ADV Cannonball Rally</a>, a coast to coast motorcycle endurance rally, and the host and producer of the <a href="{PODCAST}" rel="noopener">ADV Cannonball Podcast</a>. Guests have included Charley Boorman, along with long distance riders, record setters, authors and filmmakers.</p>
+      <p>In August 2026 he rode a 2021 Harley-Davidson LiveWire One from the Red Ball Garage in Manhattan to the Portofino Hotel in Redondo Beach in 100 hours and 17 minutes: 2,959 miles and 47 fast charges, on the first electric motorcycle he had ever ridden. The run was approved in advance by previous record holders and verified by GPS tracking. <a href="https://www.advcannonball.com/news/cannonball" rel="noopener">Read the full report</a>.</p>
+      <p>He also runs the Motorcycle Book Club and the Motorcycle Film Club, has ridden to medals at ADV Baja rally events, and has covered the Isle of Man TT with media credentials.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="service-h">
+  <div class="wrap split">
+    <h2 id="service-h">Service</h2>
+    <div class="prose">
+      <ul>
+        <li>Volunteer firefighter and Emergency Medical Responder in Washington State.</li>
+        <li>Flew relief missions to the Bahamas after Hurricane Matthew, delivering first aid supplies.</li>
+        <li>Ran medical supplies and body armor into Ukraine, taught battlefield first aid, and helped move refugees into Poland.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="recognition-h">
+  <div class="wrap">
+    <h2 id="recognition-h">Awards and recognition</h2>
+    <h3>Chasing Legends</h3>
+    {awards_list()}
+    <h3>Recommended reading</h3>
+    {press_list()}
+    <h3>ADV Cannonball Podcast</h3>
+    <ul class="awards">
+      <li><strong>dotCOMM Awards</strong><span class="result">Winner</span></li>
+      <li><strong>MarCom Awards</strong><span class="result">Winner</span></li>
+      <li><strong>AVA Digital Awards</strong><span class="result">Winner</span></li>
+      <li><strong>Communicator Awards</strong><span class="result">Winner</span></li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="today-h">
+  <div class="wrap split">
+    <h2 id="today-h">Today</h2>
+    <div class="prose">
+      <p>Aaron lives in the Pacific Northwest and spends a good part of each year on the road.</p>
+      <div class="actions">
+        <a class="btn" href="/contact/">Contact Aaron</a>
+      </div>
+    </div>
+  </div>
+</section>
+"""
+page("/about/", "About Aaron Pufal | Author, Yacht Captain, ADV Cannonball Rally Master",
+     "Biography of Aaron Pufal: author of Chasing Legends and You Are Family, former superyacht captain, founder of the ADV Cannonball Rally and holder of the electric motorcycle Cannonball record.",
+     about,
+     [dict(PERSON, **{"@type": "Person"}), {"@type": "ProfilePage", "url": f"{SITE}/about/", "mainEntity": {"@id": f"{SITE}/#aaron-pufal"}}, crumbs("About", "/about/")],
+     og_type="profile", og_image_key="author")
+
+# ---------------------------------------------------------------- Contact
+contact = f"""
+<div class="page-head">
+  <div class="wrap">
+    <h1>Contact</h1>
+    <p class="sub">For media, booksellers, event organizers and readers.</p>
+  </div>
+</div>
+
+<section aria-labelledby="email-h">
+  <div class="wrap split">
+    <h2 id="email-h">Email</h2>
+    <div class="prose">
+      <p>Interview requests, review copies, speaking invitations and notes from readers are all welcome.</p>
+      <div class="actions">
+        <button class="btn" type="button" id="email-btn" data-u="TheYachtCaptain" data-d="yahoo.com">Email Aaron</button>
+      </div>
+      <p class="contact-email" id="email-out" aria-live="polite"></p>
+      <noscript><p class="muted small">Turn on JavaScript to see the email address. It is hidden from the page to keep spam down.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="elsewhere-h">
+  <div class="wrap split">
+    <h2 id="elsewhere-h">Elsewhere</h2>
+    <div class="prose">
+      <ul>
+        <li><a href="{RALLY}" rel="noopener">ADV Cannonball Rally</a></li>
+        <li><a href="{PODCAST}" rel="noopener">ADV Cannonball Podcast</a></li>
+        <li><a href="{INSTAGRAM}" rel="noopener">Instagram</a></li>
+        <li><a href="{FACEBOOK}" rel="noopener">Facebook group</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+"""
+page("/contact/", "Contact Aaron Pufal | Media, Booksellers and Readers",
+     "Contact author Aaron Pufal for interviews, review copies of Chasing Legends and You Are Family, speaking invitations and reader mail.",
+     contact, [PERSON, crumbs("Contact", "/contact/")])
+
+# ---------------------------------------------------------------- 404
+page("/404.html", "Page not found | Aaron Pufal", "That page does not exist.",
+     """
+<div class="page-head"><div class="wrap"><h1>Page not found</h1><p class="sub">That address does not exist on this site.</p></div></div>
+<section><div class="wrap prose"><div class="actions"><a class="btn" href="/">Go to the home page</a><a class="btn ghost" href="/chasing-legends/">Chasing Legends</a></div></div></section>
+""", [PERSON])
+
+# ---------------------------------------------------------------- robots, sitemap, llms.txt, favicon
+with open(os.path.join(PUB, "robots.txt"), "w") as f:
+    f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+
+urls = ["/", "/chasing-legends/", "/you-are-family/", "/about/", "/contact/"]
+with open(os.path.join(PUB, "sitemap.xml"), "w") as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+    for u in urls:
+        f.write(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n")
+    f.write("</urlset>\n")
+
+awards_md = "\n".join(f"- {n}: {r}, {c}" for n, r, c in AWARDS)
+with open(os.path.join(PUB, "llms.txt"), "w") as f:
+    f.write(f"""# Aaron Pufal
+
+> Official website of Aaron Pufal, nonfiction author. He wrote Chasing Legends: Motorcycle Stories from the Podcast Trail (out now) and You Are Family: A Yacht Captain, a Fixer, and a CIA Asset Inside the World of the Ultra Rich (target release spring 2027).
+
+Aaron Pufal spent more than two decades as a professional yacht captain. He is the founder and rally master of the ADV Cannonball Rally, host of the ADV Cannonball Podcast, and in August 2026 rode an electric motorcycle across the United States in 100 hours and 17 minutes.
+
+## Books
+
+- [Chasing Legends]({SITE}/chasing-legends/): Profiles of the people who shaped adventure motorcycling, including Ted Simon, Elspeth Beard, Charley Boorman and Austin Vince. Paperback and audiobook. Buy: {AMAZON}
+- [You Are Family]({SITE}/you-are-family/): Memoir of 25 years as a yacht captain, estate manager and fixer for the ultra rich. Target release spring 2027.
+
+## Awards for Chasing Legends
+
+{awards_md}
+
+## More
+
+- [About Aaron Pufal]({SITE}/about/): Full biography, awards and recognition.
+- [Contact]({SITE}/contact/): Media, bookseller and reader inquiries.
+- [ADV Cannonball Rally]({RALLY})
+""")
+
+with open(os.path.join(PUB, "favicon.svg"), "w") as f:
+    f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#17273a"/><text x="32" y="45" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="34" fill="#d8a94e">AP</text></svg>\n')
+
+with open(os.path.join(PUB, "_headers"), "w") as f:
+    f.write("/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n")
+
+print("built", len(urls), "pages")
