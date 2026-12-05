@@ -3,6 +3,7 @@
 
 Naming rules for this site (from the You Are Family book project):
 - The Gulf principal Aaron worked for is never named, and his yacht is never named.
+  (The Marlow 61 Immunolin from the Final Act rescue is fine to name.)
   Say "a member of an Emirati royal family" or "an Emirati sheikh", and "the yacht".
   Working for the royal family is a selling point of the book, so do say it. The words "royal" and "royalty" are fine in general;
   just never name that one boat or specific members of the royal family.
@@ -442,7 +443,7 @@ about = f"""
     <h2 id="sea-h">At sea</h2>
     <div class="prose">
       <p>Before the books, Aaron spent more than two decades as a professional yacht captain for billionaires, royals, and heads of state. The work took him from Fort Lauderdale to the Middle East, where he spent two years in Dubai as captain of the yacht of a member of an Emirati royal family.</p>
-      <p>In 2011, off Hilton Head, South Carolina, he helped rescue five people from the burning motor yacht Final Act. No one was hurt. <a href="https://uk.boats.com/on-the-water/fire-at-sea-crew-rescued-from-burning-boat/" rel="noopener">boats.com reported on the rescue</a>.</p>
+      <p>In 2011, at the helm of the Marlow 61 Immunolin off Hilton Head, South Carolina, he helped rescue five people and two dogs from the burning motor yacht Final Act. No one was hurt. <a href="https://uk.boats.com/on-the-water/fire-at-sea-crew-rescued-from-burning-boat/" rel="noopener">boats.com reported on the rescue</a>.</p>
     </div>
   </div>
 </section>
