@@ -409,7 +409,6 @@ yaf = f"""
         <dt>eBook</dt><dd>ISBN 978-1-0673773-6-6</dd>
         <dt>Audiobook</dt><dd>ISBN 978-1-0673773-7-3</dd>
       </dl>
-      <p class="muted small">Preorder links will be posted here when they open.</p>
     </div>
   </div>
 </section>
