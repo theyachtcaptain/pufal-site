@@ -58,9 +58,12 @@ PRESS = [
 
 PROFILES = [
     "Ted Simon", "Elspeth Beard", "Charley Boorman", "Austin Vince",
-    "Sam Manicom", "Claudio von Planta", "Lyndon and Robin Poskitt",
-    "Sterling Noren", "Mark Richardson", "Joey Evans", "Jeremy Kroeker",
-    "Beau Earnest", "The Blood Bikers", "The 59 Club",
+    "Sam Manicom", "Claudio von Planta", "Sterling Noren",
+    "Lyndon Poskitt", "Robin Poskitt", "Joey Evans", "Jeremy Kroeker",
+    "Mark Richardson", "Alex Chalmers", "Beau Earnest", "Danny McGee",
+    "Jordan Gibbons", "Captain Lee Rosbach", "Robert Baldinger",
+    "The Blood Bikers", "The 59 Club", "The Ace Cafe",
+    "The Dakar Rally", "Long Way Home",
 ]
 
 
@@ -72,11 +75,18 @@ def find_image(key):
     return None, alt
 
 
+def img_size(src):
+    from PIL import Image
+    with Image.open(os.path.join(PUB, src.lstrip("/"))) as im:
+        return im.size
+
+
 def cover(key, title, sub, alt_style=False, eager=False):
     src, alt = find_image(key)
     if src:
+        w, h = img_size(src)
         load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-        return f'<div class="cover has-img"><img src="{src}" alt="{escape(alt)}" width="600" height="900" {load}></div>'
+        return f'<div class="cover has-img"><img src="{src}" alt="{escape(alt)}" width="{w}" height="{h}" {load}></div>'
     cls = "cover alt" if alt_style else "cover"
     return (f'<div class="{cls}" role="img" aria-label="{escape(alt)}">'
             f'<div><div class="c-title">{escape(title)}</div><div class="c-sub">{escape(sub)}</div></div>'
