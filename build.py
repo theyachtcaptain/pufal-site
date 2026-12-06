@@ -679,6 +679,10 @@ page("/404.html", "Page not found | Aaron Pufal", "That page does not exist.",
 """, [PERSON])
 
 # ---------------------------------------------------------------- robots, sitemap, llms.txt, favicon
+# IndexNow key file (public by design): lets Bing and other engines accept instant "this page changed" pings
+INDEXNOW_KEY = "ef96de510b08a4865c5ffa5d0ece4b37"
+with open(os.path.join(PUB, INDEXNOW_KEY + ".txt"), "w") as f:
+    f.write(INDEXNOW_KEY)
 with open(os.path.join(PUB, "robots.txt"), "w") as f:
     f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 
