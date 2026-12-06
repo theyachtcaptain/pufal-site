@@ -275,6 +275,57 @@ def crumbs(name, path):
     ]}
 
 
+# ---------------------------------------------------------------- Questions (shown on each book page, also as FAQ structured data)
+FAQ_CL = [
+    ("What is Chasing Legends about?",
+     "Chasing Legends: Motorcycle Stories from the Podcast Trail profiles the people who shaped adventure motorcycling. It is drawn from Aaron Pufal's conversations with them on the ADV Cannonball Podcast."),
+    ("Who is in the book?",
+     "Ted Simon, Elspeth Beard, Charley Boorman, Austin Vince, Sam Manicom, Claudio von Planta, Sterling Noren, Lyndon Poskitt, and many more. The full list, with a link to each podcast conversation, is on this page."),
+    ("Is there an audiobook?",
+     "Yes. Chasing Legends is available as a paperback on Amazon and as an audiobook on Audible."),
+    ("What awards has Chasing Legends won?",
+     "Six: " + "; ".join(f"{n} ({r}, {c})" for n, r, c in AWARDS) + "."),
+    ("Can I hear the original conversations?",
+     "Yes. Every conversation is an episode of the ADV Cannonball Podcast, free on Apple Podcasts and Spotify."),
+]
+FAQ_YAF = [
+    ("What is You Are Family about?",
+     "You Are Family is Aaron Pufal's memoir of 25 years as a yacht captain, estate manager, and fixer for billionaires and an Emirati royal family. A second part, Kompromat, is a security handbook written from the inside."),
+    ("When is You Are Family released?",
+     "December 24, 2026."),
+    ("What formats will it come in?",
+     "Paperback, hardcover, eBook, and audiobook."),
+    ("Is it a tell-all?",
+     "No. It is not a tell-all, it is a record."),
+    ("Who is the handbook for?",
+     "Yacht captains, estate managers, private jet crews, and security professionals, and just as much executives, decision makers, and lawyers in the corporate world."),
+    ("Are there photographs?",
+     "Yes. The book contains 131 photographs, maps, and drawings."),
+    ("How do media and booksellers get a review copy?",
+     "Write to Aaron through the contact page of this website."),
+]
+
+
+def faq_section(items, hid, extra=""):
+    rows = "".join(f"<h3>{escape(q)}</h3><p>{escape(a)}</p>" for q, a in items)
+    return f"""
+<section aria-labelledby="{hid}">
+  <div class="wrap split">
+    <h2 id="{hid}">Questions</h2>
+    <div class="prose faq">{rows}{extra}</div>
+  </div>
+</section>
+"""
+
+
+CL_BUY = f'<div class="actions" style="margin-top:1.8rem"><a class="btn" href="{AMAZON}" rel="noopener">Buy the paperback on Amazon</a><a class="btn ghost" href="{AUDIBLE}" rel="noopener">Listen on Audible</a></div>'
+
+
+def faq_graph(items):
+    return {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+
+
 # ---------------------------------------------------------------- Home
 home = f"""
 <div class="hero">
@@ -431,6 +482,7 @@ cl = f"""
   </div>
 </section>
 
+{faq_section(FAQ_CL, "cl-faq-h", CL_BUY)}
 <section aria-labelledby="details-h">
   <div class="wrap split">
     <h2 id="details-h">Book details</h2>
@@ -449,7 +501,7 @@ cl = f"""
 """
 page("/chasing-legends/", "Chasing Legends: Motorcycle Stories from the Podcast Trail | Aaron Pufal",
      "Chasing Legends by Aaron Pufal: award winning profiles of Ted Simon, Elspeth Beard, Charley Boorman, Austin Vince and the people who shaped adventure motorcycling. Paperback and audiobook.",
-     cl, [PERSON, BOOK_CL, crumbs(CL_TITLE, "/chasing-legends/")], og_type="book", og_image_key="cl")
+     cl, [PERSON, BOOK_CL, faq_graph(FAQ_CL), crumbs(CL_TITLE, "/chasing-legends/")], og_type="book", og_image_key="cl")
 
 # ---------------------------------------------------------------- You Are Family
 yaf = f"""
@@ -519,6 +571,7 @@ yaf = f"""
   </div>
 </section>
 
+{faq_section(FAQ_YAF, "yaf-faq-h")}
 <section aria-labelledby="yaf-details-h">
   <div class="wrap split">
     <h2 id="yaf-details-h">Book details</h2>
@@ -540,7 +593,7 @@ yaf = f"""
 """
 page("/you-are-family/", "You Are Family: A Yacht Captain, a Fixer, and a CIA Asset | Aaron Pufal",
      "You Are Family by Aaron Pufal: a memoir of 25 years as a yacht captain, estate manager, and fixer for billionaires and an Emirati royal family. Coming December 24, 2026.",
-     yaf, [PERSON, BOOK_YAF, crumbs(YAF_TITLE, "/you-are-family/")], og_type="book", og_image_key="yaf")
+     yaf, [PERSON, BOOK_YAF, faq_graph(FAQ_YAF), crumbs(YAF_TITLE, "/you-are-family/")], og_type="book", og_image_key="yaf")
 
 # ---------------------------------------------------------------- About
 about = f"""

@@ -215,3 +215,8 @@ dl.specs dd { margin: 0; color: var(--ink); }
 .site-foot :focus-visible { outline-color: var(--band-brass); }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Questions on book pages */
+.faq h3 { margin: 1.6rem 0 .3rem; }
+.faq h3:first-child { margin-top: 0; }
+.faq p { margin: 0; }
