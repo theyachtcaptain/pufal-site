@@ -93,10 +93,12 @@ def cover(key, title, sub, alt_style=False, eager=False):
             f'<div class="c-author">Aaron Pufal</div></div>')
 
 
-def portrait():
+def portrait(small=False):
     src, alt = find_image("author")
     if src:
-        return f'<div class="portrait has-img"><img src="{src}" alt="{escape(alt)}" width="800" height="1000"></div>'
+        w, h = img_size(src)
+        cls = "portrait has-img small" if small else "portrait has-img"
+        return f'<div class="{cls}"><img src="{src}" alt="{escape(alt)}" width="{w}" height="{h}" loading="lazy"></div>'
     return '<div class="portrait" role="img" aria-label="Portrait of Aaron Pufal">Author photo to come</div>'
 
 
@@ -301,7 +303,10 @@ home = f"""
 
 <section aria-labelledby="about-h">
   <div class="wrap split">
-    <h2 id="about-h">About the author</h2>
+    <div>
+      <h2 id="about-h">About the author</h2>
+      {portrait(small=True)}
+    </div>
     <div class="prose">
       <p>Aaron Pufal spent more than two decades as a professional yacht captain before he founded the ADV Cannonball Rally and its podcast. He writes nonfiction about the people he has met along the way, and about the places that work took him.</p>
       <div class="actions"><a class="btn ghost" href="/about/">Read the full biography</a></div>

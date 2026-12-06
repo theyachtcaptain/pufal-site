@@ -167,8 +167,9 @@ p { margin: 0 0 1.1rem; }
 @media (max-width: 52rem) { .split { grid-template-columns: 1fr; } }
 
 .portrait { aspect-ratio: 4 / 5; background: var(--surface); border: 1px solid var(--rule); display: flex; align-items: flex-end; padding: 1rem; font-family: var(--sans); font-size: .9rem; color: var(--muted); max-width: 22rem; }
-.portrait.has-img { padding: 0; border: 0; display: block; }
-.portrait.has-img img { width: 100%; height: 100%; object-fit: cover; }
+.portrait.has-img { padding: 0; border: 0; display: block; aspect-ratio: auto; max-width: 11rem; background: none; }
+.portrait.has-img.small { max-width: 7.5rem; }
+.portrait.has-img img { width: 100%; height: auto; }
 
 .names { columns: 2 14rem; column-gap: 2.5rem; list-style: none; padding: 0; margin: 0 0 1.1rem; font-family: var(--sans); font-size: 1.02rem; }
 .names li { padding: .3rem 0; break-inside: avoid; }
