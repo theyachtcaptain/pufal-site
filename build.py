@@ -25,6 +25,7 @@ TODAY = date.today().isoformat()
 
 AMAZON = "https://www.amazon.com/dp/1067377301"
 AUDIBLE = "https://www.audible.com/pd/Chasing-Legends-Audiobook/B0GYQ9BGVC"
+SIGNED = "https://www.advcannonball.com/registration/p/chasing-legends-motorcycle-stories-from-the-podcast-trail-book-paperback"
 RALLY = "https://www.advcannonball.com/"
 PODCAST = "https://www.advcannonball.com/podcast"
 INSTAGRAM = "https://www.instagram.com/theyachtcaptain"
@@ -283,6 +284,8 @@ FAQ_CL = [
      "Ted Simon, Elspeth Beard, Charley Boorman, Austin Vince, Sam Manicom, Claudio von Planta, Sterling Noren, Lyndon Poskitt, and many more. The full list, with a link to each podcast conversation, is on this page."),
     ("Is there an audiobook?",
      "Yes. Chasing Legends is available as a paperback on Amazon and as an audiobook on Audible."),
+    ("Can I get a signed copy?",
+     "Yes. Signed paperbacks are sold through the ADV Cannonball store at advcannonball.com."),
     ("What awards has Chasing Legends won?",
      "Six: " + "; ".join(f"{n} ({r}, {c})" for n, r, c in AWARDS) + "."),
     ("Can I hear the original conversations?",
@@ -318,7 +321,7 @@ def faq_section(items, hid, extra=""):
 """
 
 
-CL_BUY = f'<div class="actions" style="margin-top:1.8rem"><a class="btn" href="{AMAZON}" rel="noopener">Buy the paperback on Amazon</a><a class="btn ghost" href="{AUDIBLE}" rel="noopener">Listen on Audible</a></div>'
+CL_BUY = f'<div class="actions" style="margin-top:1.8rem"><a class="btn" href="{AMAZON}" rel="noopener">Buy the paperback on Amazon</a><a class="btn ghost" href="{AUDIBLE}" rel="noopener">Listen on Audible</a><a class="btn ghost" href="{SIGNED}" rel="noopener">Get a signed copy</a></div>'
 
 
 def faq_graph(items):
@@ -354,6 +357,7 @@ home = f"""
         <div class="actions">
           <a class="btn" href="{AMAZON}" rel="noopener">Buy on Amazon</a>
           <a class="btn ghost" href="{AUDIBLE}" rel="noopener">Listen on Audible</a>
+          <a class="btn ghost" href="{SIGNED}" rel="noopener">Get a signed copy</a>
           <a class="btn ghost" href="/chasing-legends/">About the book</a>
         </div>
       </div>
@@ -424,6 +428,7 @@ cl = f"""
       <div class="actions">
         <a class="btn" href="{AMAZON}" rel="noopener">Buy the paperback on Amazon</a>
         <a class="btn ghost" href="{AUDIBLE}" rel="noopener">Listen on Audible</a>
+        <a class="btn ghost" href="{SIGNED}" rel="noopener">Get a signed copy</a>
       </div>
     </div>
   </div>
@@ -492,7 +497,7 @@ cl = f"""
         <dt>Author</dt><dd><a href="/about/">Aaron Pufal</a></dd>
         <dt>Category</dt><dd>Nonfiction, motorcycling, adventure travel</dd>
         <dt>Formats</dt><dd>Paperback, audiobook</dd>
-        <dt>Where to buy</dt><dd><a href="{AMAZON}" rel="noopener">Amazon</a>, <a href="{AUDIBLE}" rel="noopener">Audible</a></dd>
+        <dt>Where to buy</dt><dd><a href="{AMAZON}" rel="noopener">Amazon</a>, <a href="{AUDIBLE}" rel="noopener">Audible</a>, <a href="{SIGNED}" rel="noopener">signed copies from the ADV Cannonball store</a></dd>
       </dl>
       <p class="muted small">Booksellers, libraries and media: <a href="/contact/">get in touch</a>.</p>
     </div>
@@ -721,7 +726,7 @@ press = f"""
         <dt>What it is</dt><dd>Profiles of the people who shaped adventure motorcycling, drawn from the author's podcast conversations with them</dd>
         <dt>Status</dt><dd>Out now</dd>
         <dt>Formats</dt><dd>Paperback, audiobook</dd>
-        <dt>Where to buy</dt><dd><a href="{AMAZON}" rel="noopener">Amazon</a>, <a href="{AUDIBLE}" rel="noopener">Audible</a></dd>
+        <dt>Where to buy</dt><dd><a href="{AMAZON}" rel="noopener">Amazon</a>, <a href="{AUDIBLE}" rel="noopener">Audible</a>, <a href="{SIGNED}" rel="noopener">signed copies from the ADV Cannonball store</a></dd>
       </dl>
       <h3><a href="/you-are-family/">{YAF_TITLE}</a></h3>
       <dl class="specs">
@@ -865,7 +870,7 @@ Aaron Pufal spent more than two decades as a professional yacht captain. He is t
 
 ## Books
 
-- [Chasing Legends]({SITE}/chasing-legends/): Profiles of the people who shaped adventure motorcycling, including Ted Simon, Elspeth Beard, Charley Boorman and Austin Vince. Paperback and audiobook. Buy: {AMAZON}
+- [Chasing Legends]({SITE}/chasing-legends/): Profiles of the people who shaped adventure motorcycling, including Ted Simon, Elspeth Beard, Charley Boorman and Austin Vince. Paperback and audiobook. Buy: {AMAZON} Signed copies: {SIGNED}
 - [You Are Family]({SITE}/you-are-family/): Memoir of 25 years as a yacht captain, estate manager, and fixer for billionaires and an Emirati royal family. Release date December 24, 2026.
 
 ## Awards for Chasing Legends
