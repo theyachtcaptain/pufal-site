@@ -180,6 +180,32 @@ dl.specs dd { margin: 0; color: var(--ink); }
 
 .contact-email { font-family: var(--sans); font-weight: 700; font-size: 1.25rem; margin: 1rem 0 0; min-height: 1.6em; overflow-wrap: anywhere; }
 
+/* Pull quote */
+.pull { margin: 1.75rem 0; padding: 0 0 0 1.25rem; border-left: 4px solid var(--brass); }
+.pull p { font-size: 1.4rem; line-height: 1.35; font-style: italic; margin: 0 0 .5rem; color: var(--ink); }
+.pull footer { font-family: var(--sans); font-size: .95rem; color: var(--muted); }
+
+/* Podcast tiles */
+.pod-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin-top: 1.75rem; max-width: 46rem; }
+.pod-tile { display: flex; align-items: center; gap: 1.1rem; padding: 1.1rem 1.4rem; background: var(--band); color: var(--band-ink); border: 1px solid var(--band-rule); border-radius: 4px; text-decoration: none; box-shadow: 0 14px 24px -18px rgba(8, 14, 22, .7); }
+.pod-tile:hover { color: var(--band-ink); border-color: var(--band-brass); }
+.pod-tile:hover .pod-big { text-decoration: underline; text-decoration-color: var(--band-brass); text-underline-offset: 4px; }
+.pod-icon { flex: none; display: grid; place-items: center; width: 4.25rem; height: 4.25rem; border-radius: 50%; border: 2px solid var(--band-brass); color: var(--band-brass); }
+.pod-text { display: flex; flex-direction: column; line-height: 1.1; }
+.pod-small { font-family: var(--sans); font-size: .9rem; color: var(--band-muted); }
+.pod-big { font-family: var(--sans); font-weight: 800; font-stretch: 75%; font-size: 1.7rem; color: var(--band-ink); }
+.pod-tile:focus-visible { outline-color: var(--band-brass); }
+
+/* Episode list */
+.eps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.eps li { border-bottom: 1px solid var(--rule); }
+.eps a { display: grid; grid-template-columns: minmax(9rem, 14rem) 1fr auto; gap: .25rem 1.25rem; align-items: baseline; padding: .7rem 0; text-decoration: none; font-family: var(--sans); color: var(--ink); }
+.eps .ep-name { font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+.eps .ep-note { color: var(--muted); font-size: .95rem; }
+.eps .ep-go { color: var(--brass); font-weight: 700; font-size: .95rem; }
+.eps a:hover .ep-name { text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 3px; }
+@media (max-width: 34rem) { .eps a { grid-template-columns: 1fr auto; } .eps .ep-note { grid-column: 1; grid-row: 2; } .eps .ep-go { grid-row: 1 / span 2; align-self: center; } }
+
 /* Footer */
 .site-foot { background: var(--band); color: var(--band-muted); font-family: var(--sans); font-size: .95rem; padding: 2.5rem 0; }
 .site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }

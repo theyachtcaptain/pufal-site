@@ -56,15 +56,39 @@ PRESS = [
     ("Men's Insider", "Author feature", "https://mensinsider.com/chasing-legends-aaron-pufal-and-the-power-of-persistence"),
 ]
 
+APPLE_POD = "https://podcasts.apple.com/us/podcast/adv-cannonball/id1785414451"
+SPOTIFY_POD = "https://open.spotify.com/show/3izo66mztyulbIMu014LYm"
+EP = "https://www.buzzsprout.com/2433704/episodes/"
+
+# (name, note, episode page). Notes come from the episode titles.
 PROFILES = [
-    "Ted Simon", "Elspeth Beard", "Charley Boorman", "Austin Vince",
-    "Sam Manicom", "Claudio von Planta", "Sterling Noren",
-    "Lyndon Poskitt", "Robin Poskitt", "Joey Evans", "Jeremy Kroeker",
-    "Mark Richardson", "Alex Chalmers", "Beau Earnest", "Danny McGee",
-    "Jordan Gibbons", "Captain Lee Rosbach", "Robert Baldinger",
-    "The Blood Bikers", "The 59 Club", "The Ace Cafe",
-    "The Dakar Rally", "Long Way Home",
+    ("Ted Simon", "Recorded in France for his 94th birthday", EP + "17104727-ted-simon-live-in-france-94th-birthday-special-adv-cannonball-news"),
+    ("Elspeth Beard", "Recorded in Surrey, England", EP + "16831591-elspeth-beard-in-surrey-england-adv-cannonball-news-adventure-motorcycle-talk-with-taylor-and-aaron"),
+    ("Charley Boorman", "On Long Way Home", EP + "17135676-charley-boorman-long-way-home-interview-59-club-in-london-and-2025-26-pre-ride-report-with-hunter-wray"),
+    ("Austin Vince", "Recorded at Windsor Castle", EP + "17171446-austin-vince-live-in-windsor-castle-adv-cannonball-news"),
+    ("Sam Manicom", "Recorded at the Ace Cafe, London", EP + "17243252-sam-manicom-live-from-the-ace-cafe-london-adv-cannonball-news"),
+    ("Claudio von Planta", "Motorcycle filmmaker", EP + "17831707-claudio-von-planta-motorcycle-filmmaker-interview"),
+    ("Sterling Noren", "Filmmaker interview", EP + "16545947-sterling-noren-interview-electric-motorcycle-exemption-and-adv-cannonball-news"),
+    ("Lyndon Poskitt", "Recorded live in Europe", EP + "17135476-lyndon-poskitt-robin-poskitt-interviews-live-in-europe-2025-adv-cannonball-news"),
+    ("Robin Poskitt", "Recorded live in Europe", EP + "17135476-lyndon-poskitt-robin-poskitt-interviews-live-in-europe-2025-adv-cannonball-news"),
+    ("Joey Evans", "Death Before DNF", EP + "17444216-death-before-dnf-the-joey-evans-interview-adv-cannonball-rally-news"),
+    ("Jeremy Kroeker", "Adventure author", EP + "17875856-live-from-the-the-himalayas-and-an-interview-with-jeremy-kroeker-adv-author"),
+    ("Mark Richardson", "Author of Zen and Now", EP + "16907275-zen-now-mark-richardson-spring-ride-report-in-sweden-and-adv-cannonball-updates"),
+    ("Alex Chalmers", "Chair, Nationwide Association of Blood Bikes", EP + "17212315-blood-bikers-not-what-you-think-live-from-the-uk-and-adv-cannonball-rally-news"),
+    ("Beau Earnest", "Motorcycle Cannonball record holder", EP + "16878274-beau-earnest-motorcycle-cannonball-record-holder-interview-adv-cannonball-rally-news"),
+    ("Danny McGee", "From SOUTHBOUND", EP + "17618744-danny-mcgee-from-southbound-adv-cannonball-rally-news"),
+    ("Jordan Gibbons", "Author of Riding in the Wild", EP + "16786536-jordan-gibbons-author-of-riding-in-the-wild-pr-at-norton-motorcycles-london-uk-interview-adv-cannonball-rally-news"),
+    ("Captain Lee Rosbach", "From Below Deck", EP + "16693065-captain-lee-rosbach-from-below-deck-can-am-motorcycles-brand-ambassador-adv-cannonball-news"),
+    ("Robert Baldinger", "Live from Stockholm, Sweden", EP + "17289325-robert-baldinger-live-from-stockholm-sweden-adv-cannonball-rally-news"),
+    ("The Blood Bikers", "Live from the UK", EP + "17212315-blood-bikers-not-what-you-think-live-from-the-uk-and-adv-cannonball-rally-news"),
+    ("The 59 Club", "In East London", EP + "17135676-charley-boorman-long-way-home-interview-59-club-in-london-and-2025-26-pre-ride-report-with-hunter-wray"),
+    ("The Ace Cafe", "London", EP + "17243252-sam-manicom-live-from-the-ace-cafe-london-adv-cannonball-news"),
+    ("The Dakar Rally", "Dakar chat", EP + "18598366-winter-adv-camping-plus-dakar-chat-and-adv-rally-news"),
+    ("Long Way Home", "With Charley Boorman", EP + "17135676-charley-boorman-long-way-home-interview-59-club-in-london-and-2025-26-pre-ride-report-with-hunter-wray"),
 ]
+
+ICON_MIC = '<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="5" width="12" height="22" rx="6"/><path d="M11 22a13 13 0 0 0 26 0"/><path d="M24 35v8"/><path d="M16 43h16"/></svg>'
+ICON_PHONES = '<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30v-6a16 16 0 0 1 32 0v6"/><rect x="6" y="28" width="9" height="14" rx="3"/><rect x="33" y="28" width="9" height="14" rx="3"/></svg>'
 
 
 def find_image(key):
@@ -324,7 +348,9 @@ page("/", "Aaron Pufal | Author of Chasing Legends and You Are Family",
      og_image_key="cl")
 
 # ---------------------------------------------------------------- Chasing Legends
-names = "".join(f"<li>{escape(n)}</li>" for n in PROFILES)
+names = "".join(
+    f'<li><a href="{u}" rel="noopener"><span class="ep-name">{escape(n)}</span><span class="ep-note">{escape(d)}</span><span class="ep-go">Listen</span></a></li>'
+    for n, d, u in PROFILES)
 cl = f"""
 <div class="page-head">
   <div class="wrap">
@@ -349,11 +375,46 @@ cl = f"""
   </div>
 </section>
 
+<section aria-labelledby="inside-h">
+  <div class="wrap split">
+    <h2 id="inside-h">Inside the book</h2>
+    <div class="prose">
+      <p>The book opens with the author's own story: the Honda CB750F he rode as a sixteen-year-old in Toronto, the yachting career that took him from Fort Lauderdale to the Middle East, and the firing that forced him to start again. He bought a motorcycle, started a podcast, and went looking for the people whose books and films had put him on the road in the first place.</p>
+      <p>What follows is part memoir, part oral history. He rode and flew to meet his guests in person: in France, at Windsor Castle, at the Ace Cafe on London's North Circular, at the 59 Club in East London. The chapters are built from those conversations and from the miles between them.</p>
+      <blockquote class="pull">
+        <p>"Every legend I chased turned out to be an ordinary person who simply refused to stop."</p>
+        <footer>Aaron Pufal, Chasing Legends</footer>
+      </blockquote>
+      <p>Chasing Legends reached number one in Amazon's motorcycles category on release. A Motorcycle News reviewer called it "a book I can't put down."</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="pod-h">
+  <div class="wrap">
+    <h2 id="pod-h">Hear the conversations</h2>
+    <p class="prose">Every chapter began as an episode of the ADV Cannonball Podcast, winner of the dotCOMM, MarCom, AVA Digital, and Communicator Awards. Follow the show, or go straight to a guest below.</p>
+    <div class="pod-tiles">
+      <a class="pod-tile" href="{APPLE_POD}" rel="noopener">
+        <span class="pod-icon">{ICON_MIC}</span>
+        <span class="pod-text"><span class="pod-small">Listen on</span><span class="pod-big">Apple Podcasts</span></span>
+      </a>
+      <a class="pod-tile" href="{SPOTIFY_POD}" rel="noopener">
+        <span class="pod-icon">{ICON_PHONES}</span>
+        <span class="pod-text"><span class="pod-small">Listen on</span><span class="pod-big">Spotify</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="who-h">
   <div class="wrap split">
-    <h2 id="who-h">Who is in the book</h2>
     <div>
-      <ul class="names">{names}</ul>
+      <h2 id="who-h">Who is in the book</h2>
+      <p class="muted small">Each name links to its episode of the podcast.</p>
+    </div>
+    <div>
+      <ul class="eps">{names}</ul>
     </div>
   </div>
 </section>
