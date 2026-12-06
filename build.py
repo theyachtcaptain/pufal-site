@@ -195,6 +195,7 @@ NAV = [
     ("/chasing-legends/", "Chasing Legends"),
     ("/you-are-family/", "You Are Family"),
     ("/about/", "About"),
+    ("/press/", "Press"),
     ("/contact/", "Contact"),
 ]
 
@@ -252,6 +253,7 @@ def page(path, title, desc, body, graph, og_type="website", og_image_key=None):
       <li><a href="{PODCAST}" rel="noopener">ADV Cannonball Podcast</a></li>
       <li><a href="{FACEBOOK}" rel="noopener">Facebook</a></li>
       <li><a href="{INSTAGRAM}" rel="noopener">Instagram</a></li>
+      <li><a href="/press/">Press</a></li>
       <li><a href="/contact/">Contact</a></li>
     </ul>
   </div>
@@ -630,6 +632,113 @@ page("/about/", "About Aaron Pufal | Author, Yacht Captain, ADV Cannonball Rally
      [dict(PERSON, **{"@type": "Person"}), {"@type": "ProfilePage", "url": f"{SITE}/about/", "mainEntity": {"@id": f"{SITE}/#aaron-pufal"}}, crumbs("About", "/about/")],
      og_type="profile", og_image_key="author")
 
+# ---------------------------------------------------------------- Press
+IMG_CL = "/images/chasing-legends-book-cover.jpg"
+IMG_AUTHOR = "/images/aaron-pufal-author.jpg"
+press = f"""
+<div class="page-head">
+  <div class="wrap">
+    <h1>Press</h1>
+    <p class="sub">Facts, biographies, and images for journalists, podcasters, booksellers, and event hosts.</p>
+  </div>
+</div>
+
+<section aria-labelledby="pr-bio-h">
+  <div class="wrap split">
+    <h2 id="pr-bio-h">Author biography</h2>
+    <div class="prose">
+      <h3>Short</h3>
+      <p>Aaron Pufal is the author of the award winning Chasing Legends and the memoir You Are Family. He spent 25 years at sea as a yacht captain and fixer for billionaires and royalty, founded the ADV Cannonball Rally, and holds the electric motorcycle Cannonball record.</p>
+      <h3>Long</h3>
+      <p>Aaron Pufal is a nonfiction author. His first book, Chasing Legends: Motorcycle Stories from the Podcast Trail, has won six independent publishing awards. His memoir, You Are Family, is released on December 24, 2026.</p>
+      <p>He spent 25 years as a professional yacht captain for billionaires, royals, and heads of state, including two years in Dubai as captain of the yacht of a member of an Emirati royal family. In 2011, at the helm of the Marlow 61 Immunolin, he helped rescue five people and two dogs from the burning motor yacht Final Act off Hilton Head, South Carolina.</p>
+      <p>He is the founder and rally master of the ADV Cannonball Rally, a coast to coast motorcycle rally, and the host of the ADV Cannonball Podcast. In August 2026 he rode an electric motorcycle from Manhattan to Redondo Beach in 100 hours and 17 minutes.</p>
+      <p class="muted small">Both biographies may be reprinted. The full story is on the <a href="/about/">About page</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="pr-books-h">
+  <div class="wrap split">
+    <h2 id="pr-books-h">The books</h2>
+    <div>
+      <h3><a href="/chasing-legends/">{CL_TITLE}</a></h3>
+      <dl class="specs">
+        <dt>Full title</dt><dd>{CL_TITLE}: {CL_SUB}</dd>
+        <dt>What it is</dt><dd>Profiles of the people who shaped adventure motorcycling, drawn from the author's podcast conversations with them</dd>
+        <dt>Status</dt><dd>Out now</dd>
+        <dt>Formats</dt><dd>Paperback, audiobook</dd>
+        <dt>Where to buy</dt><dd><a href="{AMAZON}" rel="noopener">Amazon</a>, <a href="{AUDIBLE}" rel="noopener">Audible</a></dd>
+      </dl>
+      <h3><a href="/you-are-family/">{YAF_TITLE}</a></h3>
+      <dl class="specs">
+        <dt>Full title</dt><dd>{YAF_TITLE}: {YAF_SUB}</dd>
+        <dt>What it is</dt><dd>A memoir of 25 years as a yacht captain, estate manager, and fixer for the very wealthy, followed by a security handbook written from the inside</dd>
+        <dt>Release</dt><dd>December 24, 2026</dd>
+        <dt>Formats</dt><dd>Paperback, hardcover, eBook, audiobook</dd>
+        <dt>Illustrations</dt><dd>131 photographs, maps, and drawings</dd>
+        <dt>Review copies</dt><dd><a href="/contact/">Ask Aaron</a></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="pr-awards-h">
+  <div class="wrap split">
+    <h2 id="pr-awards-h">Awards</h2>
+    <div>
+      <p class="muted small">All for Chasing Legends.</p>
+      {awards_list()}
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="pr-cov-h">
+  <div class="wrap split">
+    <h2 id="pr-cov-h">Coverage</h2>
+    <div>
+      {press_list()}
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="pr-topics-h">
+  <div class="wrap split">
+    <h2 id="pr-topics-h">Interview topics</h2>
+    <div class="prose">
+      <ul>
+        <li>Life aboard the yachts of billionaires and royalty, and what the job of a fixer involves</li>
+        <li>Security for the very wealthy: the yacht, the estate, the phone, and the people around the family</li>
+        <li>The Final Act rescue of 2011</li>
+        <li>Building the ADV Cannonball Rally and its podcast from nothing</li>
+        <li>Crossing the United States on an electric motorcycle in 100 hours and 17 minutes</li>
+        <li>What the legends of adventure motorcycling have in common</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="pr-img-h">
+  <div class="wrap split">
+    <h2 id="pr-img-h">Images</h2>
+    <div class="prose">
+      <p>These may be used with coverage of Aaron Pufal or his books. Each link opens the full size file.</p>
+      <ul>
+        <li><a href="{IMG_CL}">Chasing Legends cover</a></li>
+        <li><a href="{IMG_AUTHOR}">Author photo</a></li>
+      </ul>
+      <p class="muted small">The final You Are Family cover will be added here when it is released.</p>
+      <div class="actions">
+        <a class="btn" href="/contact/">Contact Aaron</a>
+      </div>
+    </div>
+  </div>
+</section>
+"""
+page("/press/", "Press and Media Kit | Aaron Pufal, Author",
+     "Press kit for author Aaron Pufal: short and long biographies, book facts for Chasing Legends and You Are Family, awards, coverage, interview topics, and images.",
+     press, [PERSON, crumbs("Press", "/press/")])
+
 # ---------------------------------------------------------------- Contact
 contact = f"""
 <div class="page-head">
@@ -686,7 +795,7 @@ with open(os.path.join(PUB, INDEXNOW_KEY + ".txt"), "w") as f:
 with open(os.path.join(PUB, "robots.txt"), "w") as f:
     f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 
-urls = ["/", "/chasing-legends/", "/you-are-family/", "/about/", "/contact/"]
+urls = ["/", "/chasing-legends/", "/you-are-family/", "/about/", "/press/", "/contact/"]
 with open(os.path.join(PUB, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:
@@ -713,6 +822,7 @@ Aaron Pufal spent more than two decades as a professional yacht captain. He is t
 ## More
 
 - [About Aaron Pufal]({SITE}/about/): Full biography, awards and recognition.
+- [Press]({SITE}/press/): Press kit with short and long biographies, book facts, awards, coverage, interview topics and images.
 - [Contact]({SITE}/contact/): Media, bookseller and reader inquiries.
 - [ADV Cannonball Rally]({RALLY})
 """)
