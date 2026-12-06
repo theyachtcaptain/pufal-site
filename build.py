@@ -27,7 +27,7 @@ AMAZON = "https://www.amazon.com/dp/1067377301"
 AUDIBLE = "https://www.audible.com/pd/Chasing-Legends-Audiobook/B0GYQ9BGVC"
 RALLY = "https://www.advcannonball.com/"
 PODCAST = "https://www.advcannonball.com/podcast"
-INSTAGRAM = "https://www.instagram.com/ADVCannonball/"
+INSTAGRAM = "https://www.instagram.com/theyachtcaptain"
 FACEBOOK = "https://www.facebook.com/aaron.Hamalam"
 
 CL_TITLE = "Chasing Legends"
@@ -598,7 +598,7 @@ contact = f"""
       <ul>
         <li><a href="{RALLY}" rel="noopener">ADV Cannonball Rally</a></li>
         <li><a href="{PODCAST}" rel="noopener">ADV Cannonball Podcast</a></li>
-        <li><a href="{INSTAGRAM}" rel="noopener">Instagram</a></li>
+        <li><a href="{INSTAGRAM}" rel="noopener">Aaron on Instagram</a></li>
         <li><a href="{FACEBOOK}" rel="noopener">Aaron on Facebook</a></li>
       </ul>
     </div>
