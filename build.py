@@ -28,7 +28,7 @@ AUDIBLE = "https://www.audible.com/pd/Chasing-Legends-Audiobook/B0GYQ9BGVC"
 RALLY = "https://www.advcannonball.com/"
 PODCAST = "https://www.advcannonball.com/podcast"
 INSTAGRAM = "https://www.instagram.com/ADVCannonball/"
-FACEBOOK = "https://www.facebook.com/groups/advcannonball"
+FACEBOOK = "https://www.facebook.com/aaron.Hamalam"
 
 CL_TITLE = "Chasing Legends"
 CL_SUB = "Motorcycle Stories from the Podcast Trail"
@@ -126,6 +126,7 @@ PERSON = {
     "sameAs": [
         "https://www.advcannonball.com/aaron-pufal",
         AMAZON,
+        FACEBOOK,
         INSTAGRAM,
     ],
 }
@@ -224,6 +225,7 @@ def page(path, title, desc, body, graph, og_type="website", og_image_key=None):
     <ul>
       <li><a href="{RALLY}" rel="noopener">ADV Cannonball Rally</a></li>
       <li><a href="{PODCAST}" rel="noopener">ADV Cannonball Podcast</a></li>
+      <li><a href="{FACEBOOK}" rel="noopener">Facebook</a></li>
       <li><a href="{INSTAGRAM}" rel="noopener">Instagram</a></li>
       <li><a href="/contact/">Contact</a></li>
     </ul>
@@ -597,7 +599,7 @@ contact = f"""
         <li><a href="{RALLY}" rel="noopener">ADV Cannonball Rally</a></li>
         <li><a href="{PODCAST}" rel="noopener">ADV Cannonball Podcast</a></li>
         <li><a href="{INSTAGRAM}" rel="noopener">Instagram</a></li>
-        <li><a href="{FACEBOOK}" rel="noopener">Facebook group</a></li>
+        <li><a href="{FACEBOOK}" rel="noopener">Aaron on Facebook</a></li>
       </ul>
     </div>
   </div>
