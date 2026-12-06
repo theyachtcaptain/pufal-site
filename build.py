@@ -220,6 +220,7 @@ def page(path, title, desc, body, graph, og_type="website", og_image_key=None):
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
 <meta name="author" content="Aaron Pufal">
+<meta name="msvalidate.01" content="125FBC341826DCA9AE3E2B80E21F60D3">
 <link rel="canonical" href="{canonical}">
 <meta property="og:site_name" content="Aaron Pufal">
 <meta property="og:type" content="{og_type}">
