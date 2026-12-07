@@ -40,6 +40,7 @@ IMAGES = {
     "cl": ("chasing-legends-book-cover", "Cover of Chasing Legends: Motorcycle Stories from the Podcast Trail by Aaron Pufal"),
     "yaf": ("you-are-family-book-cover", "Cover of You Are Family by Aaron Pufal"),
     "author": ("aaron-pufal-2024", "Aaron Pufal, author of Chasing Legends and You Are Family, in motorcycle riding gear"),
+    "podcast": ("aaron-pufal-podcast-recording", "Aaron Pufal at the microphone, wearing headphones, recording a podcast"),
     "captain": ("aaron-pufal-yacht-captain", "Aaron Pufal in his yacht captain's uniform"),
 }
 
@@ -124,7 +125,7 @@ def portrait(small=False, key="author"):
     if src:
         w, h = img_size(src)
         cls = "portrait has-img small" if small else "portrait has-img"
-        if w > h:
+        if w >= h:
             cls += " wide"
         return f'<div class="{cls}"><img src="{src}" alt="{escape(alt)}" width="{w}" height="{h}" loading="lazy"></div>'
     return '<div class="portrait" role="img" aria-label="Portrait of Aaron Pufal">Author photo to come</div>'
@@ -500,7 +501,7 @@ cl = f"""
   <div class="wrap split">
     <div>
       <h2 id="cl-author-h">About the author</h2>
-      {portrait()}
+      {portrait(key="podcast")}
     </div>
     <div class="prose">
       <p>Aaron Pufal is the founder and rally master of the <a href="{RALLY}" rel="noopener">ADV Cannonball Rally</a> and the host and producer of the <a href="{PODCAST}" rel="noopener">ADV Cannonball Podcast</a>, where the conversations in this book began.</p>
@@ -722,6 +723,7 @@ page("/about/", "About Aaron Pufal | Author, Yacht Captain, ADV Cannonball Rally
 IMG_CL = "/images/chasing-legends-book-cover.jpg"
 IMG_AUTHOR = "/images/aaron-pufal-2024.jpg"
 IMG_CAPTAIN = "/images/aaron-pufal-yacht-captain.jpg"
+IMG_PODCAST = "/images/aaron-pufal-podcast-recording.jpg"
 press = f"""
 <div class="page-head">
   <div class="wrap">
@@ -813,6 +815,7 @@ press = f"""
       <ul>
         <li><a href="{IMG_CL}">Chasing Legends cover</a></li>
         <li><a href="{IMG_AUTHOR}">Author photo</a></li>
+        <li><a href="{IMG_PODCAST}">Aaron Pufal recording a podcast</a></li>
         <li><a href="{IMG_CAPTAIN}">Aaron Pufal as a yacht captain</a></li>
       </ul>
       <p class="muted small">The final You Are Family cover will be added here when it is released.</p>
