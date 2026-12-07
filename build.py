@@ -30,6 +30,8 @@ RALLY = "https://www.advcannonball.com/"
 PODCAST = "https://www.advcannonball.com/podcast"
 INSTAGRAM = "https://www.instagram.com/theyachtcaptain"
 FACEBOOK = "https://www.facebook.com/aaron.Hamalam"
+GOODREADS = "https://www.goodreads.com/author/show/68762614.Aaron_Pufal"
+GOODREADS_CL = "https://www.goodreads.com/book/show/248311308-chasing-legends"
 
 CL_TITLE = "Chasing Legends"
 CL_SUB = "Motorcycle Stories from the Podcast Trail"
@@ -166,6 +168,7 @@ PERSON = {
         AMAZON,
         FACEBOOK,
         INSTAGRAM,
+        GOODREADS,
     ],
 }
 
@@ -176,6 +179,7 @@ BOOK_CL = {
     "alternateName": CL_TITLE,
     "author": {"@id": f"{SITE}/#aaron-pufal"},
     "url": f"{SITE}/chasing-legends/",
+    "sameAs": [GOODREADS_CL],
     "inLanguage": "en",
     "genre": ["Nonfiction", "Motorcycling", "Adventure travel", "Biography"],
     "description": "Award winning nonfiction: profiles of the riders, writers and filmmakers who shaped adventure motorcycling, drawn from four years of conversations on the ADV Cannonball Podcast.",
@@ -267,6 +271,7 @@ def page(path, title, desc, body, graph, og_type="website", og_image_key=None):
       <li><a href="{PODCAST}" rel="noopener">ADV Cannonball Podcast</a></li>
       <li><a href="{FACEBOOK}" rel="noopener">Facebook</a></li>
       <li><a href="{INSTAGRAM}" rel="noopener">Instagram</a></li>
+      <li><a href="{GOODREADS}" rel="noopener">Goodreads</a></li>
       <li><a href="/press/">Press</a></li>
       <li><a href="/contact/">Contact</a></li>
     </ul>
@@ -334,7 +339,7 @@ def faq_section(items, hid, extra=""):
 """
 
 
-CL_BUY = f'<div class="actions" style="margin-top:1.8rem"><a class="btn" href="{AMAZON}" rel="noopener">Buy the paperback on Amazon</a><a class="btn ghost" href="{AUDIBLE}" rel="noopener">Listen on Audible</a><a class="btn ghost" href="{SIGNED}" rel="noopener">Get a signed copy</a></div>'
+CL_BUY = f'<div class="actions" style="margin-top:1.8rem"><a class="btn" href="{AMAZON}" rel="noopener">Buy the paperback on Amazon</a><a class="btn ghost" href="{AUDIBLE}" rel="noopener">Listen on Audible</a><a class="btn ghost" href="{SIGNED}" rel="noopener">Get a signed copy</a><a class="btn ghost" href="{GOODREADS_CL}" rel="noopener">Rate it on Goodreads</a></div>'
 
 
 def faq_graph(items):
@@ -412,7 +417,7 @@ home = f"""
     </div>
     <div class="prose">
       <p>Aaron Pufal spent more than two decades as a professional yacht captain before he founded the ADV Cannonball Rally and its podcast. He writes nonfiction about the people he has met along the way, and about the places that work took him.</p>
-      <div class="actions"><a class="btn ghost" href="/about/">Read the full biography</a></div>
+      <div class="actions"><a class="btn ghost" href="/about/">Read the full biography</a><a class="btn ghost" href="{GOODREADS}" rel="noopener">Follow on Goodreads</a></div>
     </div>
   </div>
 </section>
@@ -514,7 +519,7 @@ cl = f"""
     </div>
     <div class="prose">
       <p>Aaron Pufal is the founder and rally master of the <a href="{RALLY}" rel="noopener">ADV Cannonball Rally</a> and the host and producer of the <a href="{PODCAST}" rel="noopener">ADV Cannonball Podcast</a>, where the conversations in this book began.</p>
-      <div class="actions"><a class="btn ghost" href="/about/">Read the full biography</a></div>
+      <div class="actions"><a class="btn ghost" href="/about/">Read the full biography</a><a class="btn ghost" href="{GOODREADS}" rel="noopener">Follow on Goodreads</a></div>
     </div>
   </div>
 </section>
@@ -652,6 +657,7 @@ about = f"""
       <p>Aaron Pufal writes nonfiction. His first book, <a href="/chasing-legends/">Chasing Legends: Motorcycle Stories from the Podcast Trail</a>, profiles the riders, writers and filmmakers who shaped adventure motorcycling. It won the National Indie Excellence Award, the IndieReader Discovery Award and the International Impact Book Award, and took first place at The BookFest.</p>
       <p>His second, <a href="/you-are-family/">You Are Family</a>, is a memoir of 25 years working for the ultra rich. It will be released on December 24, 2026.</p>
       <p>He is also at work on a novel that brings together adventure motorcycling and espionage.</p>
+      <div class="actions"><a class="btn ghost" href="{GOODREADS}" rel="noopener">Follow on Goodreads</a></div>
     </div>
   </div>
 </section>
@@ -883,6 +889,7 @@ contact = f"""
         <li><a href="{PODCAST}" rel="noopener">ADV Cannonball Podcast</a></li>
         <li><a href="{INSTAGRAM}" rel="noopener">Aaron on Instagram</a></li>
         <li><a href="{FACEBOOK}" rel="noopener">Aaron on Facebook</a></li>
+        <li><a href="{GOODREADS}" rel="noopener">Aaron on Goodreads</a></li>
       </ul>
     </div>
   </div>
