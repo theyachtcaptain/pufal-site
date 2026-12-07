@@ -169,6 +169,8 @@ p { margin: 0 0 1.1rem; }
 .portrait { aspect-ratio: 4 / 5; background: var(--surface); border: 1px solid var(--rule); display: flex; align-items: flex-end; padding: 1rem; font-family: var(--sans); font-size: .9rem; color: var(--muted); max-width: 22rem; }
 .portrait.has-img { padding: 0; border: 0; display: block; aspect-ratio: auto; max-width: 11rem; background: none; }
 .portrait.has-img.small { max-width: 7.5rem; }
+.portrait.has-img.wide { max-width: 20rem; }
+.portrait.has-img.wide.small { max-width: 15rem; }
 .portrait.has-img img { width: 100%; height: auto; }
 
 .names { columns: 2 14rem; column-gap: 2.5rem; list-style: none; padding: 0; margin: 0 0 1.1rem; font-family: var(--sans); font-size: 1.02rem; }

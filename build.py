@@ -39,7 +39,8 @@ YAF_SUB = "A Yacht Captain, a Fixer, and a CIA Asset Inside the World of the Ult
 IMAGES = {
     "cl": ("chasing-legends-book-cover", "Cover of Chasing Legends: Motorcycle Stories from the Podcast Trail by Aaron Pufal"),
     "yaf": ("you-are-family-book-cover", "Cover of You Are Family by Aaron Pufal"),
-    "author": ("aaron-pufal-author", "Aaron Pufal, author of Chasing Legends and You Are Family"),
+    "author": ("aaron-pufal-2024", "Aaron Pufal, author of Chasing Legends and You Are Family, in motorcycle riding gear"),
+    "captain": ("aaron-pufal-yacht-captain", "Aaron Pufal in his yacht captain's uniform"),
 }
 
 AWARDS = [
@@ -118,11 +119,13 @@ def cover(key, title, sub, alt_style=False, eager=False):
             f'<div class="c-author">Aaron Pufal</div></div>')
 
 
-def portrait(small=False):
-    src, alt = find_image("author")
+def portrait(small=False, key="author"):
+    src, alt = find_image(key)
     if src:
         w, h = img_size(src)
         cls = "portrait has-img small" if small else "portrait has-img"
+        if w > h:
+            cls += " wide"
         return f'<div class="{cls}"><img src="{src}" alt="{escape(alt)}" width="{w}" height="{h}" loading="lazy"></div>'
     return '<div class="portrait" role="img" aria-label="Portrait of Aaron Pufal">Author photo to come</div>'
 
@@ -152,6 +155,7 @@ PERSON = {
     "name": "Aaron Pufal",
     "url": f"{SITE}/",
     "jobTitle": "Author",
+    "image": f"{SITE}/images/aaron-pufal-2024.jpg",
     "description": "Nonfiction author, former yacht captain, rally master of the ADV Cannonball Rally and host of the ADV Cannonball Podcast.",
     "sameAs": [
         "https://www.advcannonball.com/aaron-pufal",
@@ -492,6 +496,19 @@ cl = f"""
   </div>
 </section>
 
+<section aria-labelledby="cl-author-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="cl-author-h">About the author</h2>
+      {portrait()}
+    </div>
+    <div class="prose">
+      <p>Aaron Pufal is the founder and rally master of the <a href="{RALLY}" rel="noopener">ADV Cannonball Rally</a> and the host and producer of the <a href="{PODCAST}" rel="noopener">ADV Cannonball Podcast</a>, where the conversations in this book began.</p>
+      <div class="actions"><a class="btn ghost" href="/about/">Read the full biography</a></div>
+    </div>
+  </div>
+</section>
+
 {faq_section(FAQ_CL, "cl-faq-h", CL_BUY)}
 <section aria-labelledby="details-h">
   <div class="wrap split">
@@ -542,7 +559,10 @@ yaf = f"""
 
 <section aria-labelledby="yaf-one-h">
   <div class="wrap split">
-    <h2 id="yaf-one-h">Book One: The Memoir</h2>
+    <div>
+      <h2 id="yaf-one-h">Book One: The Memoir</h2>
+      {portrait(key="captain")}
+    </div>
     <div class="prose">
       <p>A memoir of twenty-five years at sea and in the private service of the ultra-wealthy, told in a prologue, twenty chapters in three parts, and an epilogue. It runs from Abu Dhabi and Dubai to Acapulco, Iowa, Lviv, and Aspen, and ends with a severance that came to a fraction of what he had been promised. Its central question is what loyalty is worth when only one side is ever asked to pay for it.</p>
 
@@ -628,7 +648,10 @@ about = f"""
 
 <section aria-labelledby="sea-h">
   <div class="wrap split">
-    <h2 id="sea-h">At sea</h2>
+    <div>
+      <h2 id="sea-h">At sea</h2>
+      {portrait(key="captain")}
+    </div>
     <div class="prose">
       <p>Before the books, Aaron spent more than two decades as a professional yacht captain for billionaires, royals, and heads of state. The work took him from Fort Lauderdale to the Middle East, where he spent two years in Dubai as captain of the yacht of a member of an Emirati royal family.</p>
       <p>In 2011, at the helm of the Marlow 61 Immunolin off Hilton Head, South Carolina, he helped rescue five people and two dogs from the burning motor yacht Final Act. No one was hurt. <a href="https://uk.boats.com/on-the-water/fire-at-sea-crew-rescued-from-burning-boat/" rel="noopener">boats.com reported on the rescue</a>.</p>
@@ -697,7 +720,8 @@ page("/about/", "About Aaron Pufal | Author, Yacht Captain, ADV Cannonball Rally
 
 # ---------------------------------------------------------------- Press
 IMG_CL = "/images/chasing-legends-book-cover.jpg"
-IMG_AUTHOR = "/images/aaron-pufal-author.jpg"
+IMG_AUTHOR = "/images/aaron-pufal-2024.jpg"
+IMG_CAPTAIN = "/images/aaron-pufal-yacht-captain.jpg"
 press = f"""
 <div class="page-head">
   <div class="wrap">
@@ -789,6 +813,7 @@ press = f"""
       <ul>
         <li><a href="{IMG_CL}">Chasing Legends cover</a></li>
         <li><a href="{IMG_AUTHOR}">Author photo</a></li>
+        <li><a href="{IMG_CAPTAIN}">Aaron Pufal as a yacht captain</a></li>
       </ul>
       <p class="muted small">The final You Are Family cover will be added here when it is released.</p>
       <div class="actions">
