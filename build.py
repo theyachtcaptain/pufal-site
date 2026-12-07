@@ -41,6 +41,7 @@ IMAGES = {
     "yaf": ("you-are-family-book-cover", "Cover of You Are Family by Aaron Pufal"),
     "author": ("aaron-pufal-2024", "Aaron Pufal, author of Chasing Legends and You Are Family, in motorcycle riding gear"),
     "podcast": ("aaron-pufal-podcast-recording", "Aaron Pufal at the microphone, wearing headphones, recording a podcast"),
+    "ev": ("aaron-pufal-ev-cannonball-finish-portofino", "Aaron Pufal with the Harley-Davidson LiveWire One at the Cannonball finish line marker, Portofino Hotel, Redondo Beach"),
     "captain": ("aaron-pufal-yacht-captain", "Aaron Pufal in his yacht captain's uniform"),
 }
 
@@ -120,12 +121,12 @@ def cover(key, title, sub, alt_style=False, eager=False):
             f'<div class="c-author">Aaron Pufal</div></div>')
 
 
-def portrait(small=False, key="author"):
+def portrait(small=False, key="author", wide=False):
     src, alt = find_image(key)
     if src:
         w, h = img_size(src)
         cls = "portrait has-img small" if small else "portrait has-img"
-        if w >= h:
+        if w >= h or wide:
             cls += " wide"
         return f'<div class="{cls}"><img src="{src}" alt="{escape(alt)}" width="{w}" height="{h}" loading="lazy"></div>'
     return '<div class="portrait" role="img" aria-label="Portrait of Aaron Pufal">Author photo to come</div>'
@@ -662,7 +663,10 @@ about = f"""
 
 <section aria-labelledby="road-h">
   <div class="wrap split">
-    <h2 id="road-h">On the road</h2>
+    <div>
+      <h2 id="road-h">On the road</h2>
+      {portrait(key="ev", wide=True)}
+    </div>
     <div class="prose">
       <p>Aaron first rode a Honda CB750F at 16 in Toronto. He is the founder and rally master of the <a href="{RALLY}" rel="noopener">ADV Cannonball Rally</a>, a coast to coast motorcycle endurance rally, and the host and producer of the <a href="{PODCAST}" rel="noopener">ADV Cannonball Podcast</a>. Guests have included Charley Boorman, along with long distance riders, record setters, authors and filmmakers.</p>
       <p>In August 2026 he rode a 2021 Harley-Davidson LiveWire One from the Red Ball Garage in Manhattan to the Portofino Hotel in Redondo Beach in 100 hours and 17 minutes: 2,959 miles and 47 fast charges, on the first electric motorcycle he had ever ridden. The run was approved in advance by previous record holders and verified by GPS tracking. He told the story as a guest on the <a href="https://podcasts.apple.com/us/podcast/motorcycles-misfits/id687516909" rel="noopener">Motorcycles &amp; Misfits podcast</a> in October 2026. <a href="https://www.advcannonball.com/news/cannonball" rel="noopener">Read the full report</a>.</p>
@@ -724,6 +728,7 @@ IMG_CL = "/images/chasing-legends-book-cover.jpg"
 IMG_AUTHOR = "/images/aaron-pufal-2024.jpg"
 IMG_CAPTAIN = "/images/aaron-pufal-yacht-captain.jpg"
 IMG_PODCAST = "/images/aaron-pufal-podcast-recording.jpg"
+IMG_EV = "/images/aaron-pufal-ev-cannonball-finish-portofino.jpg"
 press = f"""
 <div class="page-head">
   <div class="wrap">
@@ -816,6 +821,7 @@ press = f"""
         <li><a href="{IMG_CL}">Chasing Legends cover</a></li>
         <li><a href="{IMG_AUTHOR}">Author photo</a></li>
         <li><a href="{IMG_PODCAST}">Aaron Pufal recording a podcast</a></li>
+        <li><a href="{IMG_EV}">Aaron Pufal at the Cannonball finish line, Portofino Hotel, Redondo Beach</a></li>
         <li><a href="{IMG_CAPTAIN}">Aaron Pufal as a yacht captain</a></li>
       </ul>
       <p class="muted small">The final You Are Family cover will be added here when it is released.</p>
