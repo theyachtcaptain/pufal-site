@@ -40,7 +40,7 @@ YAF_SUB = "A Yacht Captain, a Fixer, and a CIA Asset Inside the World of the Ult
 
 IMAGES = {
     "cl": ("chasing-legends-book-cover", "Cover of Chasing Legends: Motorcycle Stories from the Podcast Trail by Aaron Pufal"),
-    "yaf": ("you-are-family-book-cover", "Cover of You Are Family by Aaron Pufal"),
+    "yaf": ("you-are-family-by-aaron-pufal-book-cover", "Cover of You Are Family, a memoir by Aaron Pufal"),
     "author": ("aaron-pufal-2024", "Aaron Pufal, author of Chasing Legends and You Are Family, in motorcycle riding gear"),
     "podcast": ("aaron-pufal-podcast-recording", "Aaron Pufal at the microphone, wearing headphones, recording a podcast"),
     "ev": ("aaron-pufal-ev-cannonball-finish-portofino", "Aaron Pufal with the Harley-Davidson LiveWire One at the Cannonball finish line marker, Portofino Hotel, Redondo Beach"),
@@ -54,8 +54,6 @@ AWARDS = [
     ("The BookFest Awards", "First Place", "Non-Fiction"),
     ("IndieReader Discovery Awards", "Winner", "Sports"),
     ("International Impact Book Awards", "Winner", "Biographies and Memoirs"),
-    ("Nonfiction Authors Association", "Silver", "Non-Fiction"),
-    ("Pacific Book Awards", "Runner-Up", "Non-Fiction"),
 ]
 
 PRESS = [
@@ -305,7 +303,7 @@ FAQ_CL = [
     ("Can I get a signed copy?",
      "Yes. Signed paperbacks are sold through the ADV Cannonball store at advcannonball.com."),
     ("What awards has Chasing Legends won?",
-     "Six: " + "; ".join(f"{n} ({r}, {c})" for n, r, c in AWARDS) + "."),
+     "Four: " + "; ".join(f"{n} ({r}, {c})" for n, r, c in AWARDS) + "."),
     ("Can I hear the original conversations?",
      "Yes. Every conversation is an episode of the ADV Cannonball Podcast, free on Apple Podcasts and Spotify."),
 ]
@@ -763,7 +761,7 @@ press = f"""
       <h3>Short</h3>
       <p>Aaron Pufal is the author of the award winning Chasing Legends and the memoir You Are Family. He spent 25 years at sea as a yacht captain and fixer for billionaires and royalty, founded the ADV Cannonball Rally, and holds the electric motorcycle Cannonball record.</p>
       <h3>Long</h3>
-      <p>Aaron Pufal is a nonfiction author. His first book, Chasing Legends: Motorcycle Stories from the Podcast Trail, has won six independent publishing awards. His memoir, You Are Family, is released on December 24, 2026.</p>
+      <p>Aaron Pufal is a nonfiction author. His first book, Chasing Legends: Motorcycle Stories from the Podcast Trail, has won four independent publishing awards. His memoir, You Are Family, is released on December 24, 2026.</p>
       <p>He spent 25 years as a professional yacht captain for billionaires, royals, and heads of state, including two years in Dubai as captain of the yacht of a member of an Emirati royal family. In 2011, at the helm of the Marlow 61 Immunolin, he helped rescue five people and two dogs from the burning motor yacht Final Act off Hilton Head, South Carolina.</p>
       <p>He is the founder and rally master of the ADV Cannonball Rally, a coast to coast motorcycle rally, and the host of the ADV Cannonball Podcast. In August 2026 he rode an electric motorcycle from Manhattan to Redondo Beach in 100 hours and 17 minutes.</p>
       <p class="muted small">Both biographies may be reprinted. The full story is on the <a href="/about/">About page</a>.</p>
