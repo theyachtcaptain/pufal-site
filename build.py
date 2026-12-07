@@ -43,6 +43,7 @@ IMAGES = {
     "podcast": ("aaron-pufal-podcast-recording", "Aaron Pufal at the microphone, wearing headphones, recording a podcast"),
     "ev": ("aaron-pufal-ev-cannonball-finish-portofino", "Aaron Pufal with the Harley-Davidson LiveWire One at the Cannonball finish line marker, Portofino Hotel, Redondo Beach"),
     "tt": ("aaron-pufal-isle-of-man-tt", "Aaron Pufal in an ADV Cannonball jersey, holding a camera, at the Isle of Man TT"),
+    "relief": ("aaron-pufal-humanitarian-relief-supplies", "Aaron Pufal standing among boxes of donated relief supplies"),
     "captain": ("aaron-pufal-yacht-captain", "Aaron Pufal in his yacht captain's uniform"),
 }
 
@@ -678,7 +679,10 @@ about = f"""
 
 <section aria-labelledby="service-h">
   <div class="wrap split">
-    <h2 id="service-h">Service</h2>
+    <div>
+      <h2 id="service-h">Service</h2>
+      {portrait(key="relief", wide=True)}
+    </div>
     <div class="prose">
       <ul>
         <li>Volunteer firefighter and Emergency Medical Responder in Washington State.</li>
@@ -730,6 +734,7 @@ IMG_AUTHOR = "/images/aaron-pufal-2024.jpg"
 IMG_CAPTAIN = "/images/aaron-pufal-yacht-captain.jpg"
 IMG_PODCAST = "/images/aaron-pufal-podcast-recording.jpg"
 IMG_TT = "/images/aaron-pufal-isle-of-man-tt.jpg"
+IMG_RELIEF = "/images/aaron-pufal-humanitarian-relief-supplies.jpg"
 IMG_EV = "/images/aaron-pufal-ev-cannonball-finish-portofino.jpg"
 press = f"""
 <div class="page-head">
@@ -825,6 +830,7 @@ press = f"""
         <li><a href="{IMG_PODCAST}">Aaron Pufal recording a podcast</a></li>
         <li><a href="{IMG_TT}">Aaron Pufal at the Isle of Man TT</a></li>
         <li><a href="{IMG_EV}">Aaron Pufal at the Cannonball finish line, Portofino Hotel, Redondo Beach</a></li>
+        <li><a href="{IMG_RELIEF}">Aaron Pufal with relief supplies</a></li>
         <li><a href="{IMG_CAPTAIN}">Aaron Pufal as a yacht captain</a></li>
       </ul>
       <p class="muted small">The final You Are Family cover will be added here when it is released.</p>
