@@ -42,6 +42,7 @@ IMAGES = {
     "author": ("aaron-pufal-2024", "Aaron Pufal, author of Chasing Legends and You Are Family, in motorcycle riding gear"),
     "podcast": ("aaron-pufal-podcast-recording", "Aaron Pufal at the microphone, wearing headphones, recording a podcast"),
     "ev": ("aaron-pufal-ev-cannonball-finish-portofino", "Aaron Pufal with the Harley-Davidson LiveWire One at the Cannonball finish line marker, Portofino Hotel, Redondo Beach"),
+    "tt": ("aaron-pufal-isle-of-man-tt", "Aaron Pufal in an ADV Cannonball jersey, holding a camera, at the Isle of Man TT"),
     "captain": ("aaron-pufal-yacht-captain", "Aaron Pufal in his yacht captain's uniform"),
 }
 
@@ -400,7 +401,7 @@ home = f"""
   <div class="wrap split">
     <div>
       <h2 id="about-h">About the author</h2>
-      {portrait(small=True)}
+      {portrait(key="tt")}
     </div>
     <div class="prose">
       <p>Aaron Pufal spent more than two decades as a professional yacht captain before he founded the ADV Cannonball Rally and its podcast. He writes nonfiction about the people he has met along the way, and about the places that work took him.</p>
@@ -728,6 +729,7 @@ IMG_CL = "/images/chasing-legends-book-cover.jpg"
 IMG_AUTHOR = "/images/aaron-pufal-2024.jpg"
 IMG_CAPTAIN = "/images/aaron-pufal-yacht-captain.jpg"
 IMG_PODCAST = "/images/aaron-pufal-podcast-recording.jpg"
+IMG_TT = "/images/aaron-pufal-isle-of-man-tt.jpg"
 IMG_EV = "/images/aaron-pufal-ev-cannonball-finish-portofino.jpg"
 press = f"""
 <div class="page-head">
@@ -821,6 +823,7 @@ press = f"""
         <li><a href="{IMG_CL}">Chasing Legends cover</a></li>
         <li><a href="{IMG_AUTHOR}">Author photo</a></li>
         <li><a href="{IMG_PODCAST}">Aaron Pufal recording a podcast</a></li>
+        <li><a href="{IMG_TT}">Aaron Pufal at the Isle of Man TT</a></li>
         <li><a href="{IMG_EV}">Aaron Pufal at the Cannonball finish line, Portofino Hotel, Redondo Beach</a></li>
         <li><a href="{IMG_CAPTAIN}">Aaron Pufal as a yacht captain</a></li>
       </ul>
