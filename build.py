@@ -46,6 +46,7 @@ IMAGES = {
     "ev": ("aaron-pufal-ev-cannonball-finish-portofino", "Aaron Pufal with the Harley-Davidson LiveWire One at the Cannonball finish line marker, Portofino Hotel, Redondo Beach"),
     "tt": ("aaron-pufal-isle-of-man-tt", "Aaron Pufal in an ADV Cannonball jersey, holding a camera, at the Isle of Man TT"),
     "relief": ("aaron-pufal-humanitarian-relief-supplies", "Aaron Pufal standing among boxes of donated relief supplies"),
+    "signing": ("aaron-pufal-chasing-legends-book-signing", "Aaron Pufal holding a copy of Chasing Legends in front of a motorcycle"),
     "captain": ("aaron-pufal-yacht-captain", "Aaron Pufal in his yacht captain's uniform"),
 }
 
@@ -349,7 +350,7 @@ def faq_graph(items):
 home = f"""
 <div class="hero has-photo">
   <div class="hero-top">
-    <div class="hero-img"><img src="/images/aaron-pufal-2024.jpg" alt="{escape(IMAGES['author'][1])}" width="1280" height="855" fetchpriority="high"></div>
+    <div class="hero-img"><img src="/images/aaron-pufal-chasing-legends-book-signing.jpg" alt="{escape(IMAGES['signing'][1])}" width="871" height="1216" fetchpriority="high"></div>
     <div class="wrap">
       <h1><span>Aaron</span> <span>Pufal</span></h1>
       <p class="lead">Nonfiction author. He wrote the award winning <a href="/chasing-legends/">Chasing Legends</a>, and his memoir <a href="/you-are-family/">You Are Family</a> arrives on December 24, 2026.</p>
@@ -743,6 +744,7 @@ IMG_CL = "/images/chasing-legends-book-cover.jpg"
 IMG_AUTHOR = "/images/aaron-pufal-2024.jpg"
 IMG_CAPTAIN = "/images/aaron-pufal-yacht-captain.jpg"
 IMG_PODCAST = "/images/aaron-pufal-podcast-recording.jpg"
+IMG_SIGNING = "/images/aaron-pufal-chasing-legends-book-signing.jpg"
 IMG_TT = "/images/aaron-pufal-isle-of-man-tt.jpg"
 IMG_RELIEF = "/images/aaron-pufal-humanitarian-relief-supplies.jpg"
 IMG_EV = "/images/aaron-pufal-ev-cannonball-finish-portofino.jpg"
@@ -838,6 +840,7 @@ press = f"""
         <li><a href="{IMG_CL}">Chasing Legends cover</a></li>
         <li><a href="{IMG_AUTHOR}">Author photo</a></li>
         <li><a href="{IMG_PODCAST}">Aaron Pufal recording a podcast</a></li>
+        <li><a href="{IMG_SIGNING}">Aaron Pufal holding Chasing Legends</a></li>
         <li><a href="{IMG_TT}">Aaron Pufal at the Isle of Man TT</a></li>
         <li><a href="{IMG_EV}">Aaron Pufal at the Cannonball finish line, Portofino Hotel, Redondo Beach</a></li>
         <li><a href="{IMG_RELIEF}">Aaron Pufal with relief supplies</a></li>
