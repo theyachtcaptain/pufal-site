@@ -714,8 +714,10 @@ about = f"""
     <div class="prose">
       <p>Aaron is the co-host and producer of the <a href="{PODCAST}" rel="noopener">ADV Cannonball Podcast</a>, and works as a member of the motorcycle media. He travels the world to record his interviews in person, sitting down with adventure motorcycle travelers, adventurers, and authors.</p>
       <p>Those conversations became his first book, <a href="/chasing-legends/">Chasing Legends</a>.</p>
-      <img class="pod-logo solo" src="/images/adv-cannonball-podcast-logo.jpg" alt="{escape(IMAGES["podlogo"][1])}" width="800" height="800" loading="lazy">
-      <div class="actions"><a class="btn ghost" href="{APPLE_POD}" rel="noopener">Listen on Apple Podcasts</a></div>
+      <div class="pod-listen">
+        <img class="pod-logo" src="/images/adv-cannonball-podcast-logo.jpg" alt="{escape(IMAGES["podlogo"][1])}" width="800" height="800" loading="lazy">
+        <a class="btn ghost" href="{APPLE_POD}" rel="noopener">Listen on Apple Podcasts</a>
+      </div>
     </div>
   </div>
 </section>

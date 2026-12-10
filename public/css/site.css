@@ -257,3 +257,8 @@ dl.specs dd { margin: 0; color: var(--ink); }
 @media (max-width: 30rem) { .pod-awards { grid-template-columns: 1fr; } .pod-logo { max-width: 8.5rem; } }
 
 .pod-logo.solo { display: block; width: 8.5rem; margin: 1.5rem 0; }
+
+.pod-listen { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin: 1.5rem 0 0; }
+.pod-listen .pod-logo { width: 6rem; flex: none; }
+.pod-listen { flex-wrap: nowrap; }
+@media (max-width: 30rem) { .pod-listen { gap: .9rem; } .pod-listen .pod-logo { width: 4.25rem; max-width: none; } .pod-listen .btn { padding-left: .9rem; padding-right: .9rem; } }
