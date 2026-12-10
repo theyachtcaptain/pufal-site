@@ -160,6 +160,7 @@ def awards_list():
 
 
 APPEARANCES = [
+    ("Chasing the Horizon", "Podcast guest, August 2026: Aaron Pufal, Electric Cannonball Pioneer", "https://open.spotify.com/episode/5knQXskPvKyIqHUMwciamR"),
     ("Motorcycles & Misfits", "Podcast guest, October 2026: Aaron Pufal and the EV and ADV Cannonballs", "https://podcasts.apple.com/us/podcast/motorcycles-misfits/id687516909"),
 ]
 
@@ -699,7 +700,7 @@ about = f"""
     </div>
     <div class="prose">
       <p>Aaron first rode a Honda CB750F at 16 in Toronto. He is the founder and rally master of the <a href="{RALLY}" rel="noopener">ADV Cannonball Rally</a>, a coast to coast motorcycle endurance rally.</p>
-      <p>In August 2026 he rode a 2021 Harley-Davidson LiveWire One from the Red Ball Garage in Manhattan to the Portofino Hotel in Redondo Beach in 100 hours and 17 minutes: 2,959 miles and 47 fast charges, on the first electric motorcycle he had ever ridden. The run was approved in advance by previous record holders and verified by GPS tracking. He told the story as a guest on the <a href="https://podcasts.apple.com/us/podcast/motorcycles-misfits/id687516909" rel="noopener">Motorcycles &amp; Misfits podcast</a> in October 2026. <a href="https://www.advcannonball.com/news/cannonball" rel="noopener">Read the full report</a>.</p>
+      <p>In August 2026 he rode a 2021 Harley-Davidson LiveWire One from the Red Ball Garage in Manhattan to the Portofino Hotel in Redondo Beach in 100 hours and 17 minutes: 2,959 miles and 47 fast charges, on the first electric motorcycle he had ever ridden. The run was approved in advance by previous record holders and verified by GPS tracking. He told the story as a guest on the Chasing the Horizon podcast, in the episode <a href="https://open.spotify.com/episode/5knQXskPvKyIqHUMwciamR" rel="noopener">Aaron Pufal, Electric Cannonball Pioneer</a>, in August 2026, and on the <a href="https://podcasts.apple.com/us/podcast/motorcycles-misfits/id687516909" rel="noopener">Motorcycles &amp; Misfits podcast</a> in October 2026. <a href="https://www.advcannonball.com/news/cannonball" rel="noopener">Read the full report</a>.</p>
       <p>He also runs the Motorcycle Book Club and the Motorcycle Film Club, has ridden to medals at ADV Baja rally events, finished the Alcan 5000 Winter Rally, and has covered the Isle of Man TT with media credentials.</p>
     </div>
   </div>
