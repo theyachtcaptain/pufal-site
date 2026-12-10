@@ -48,7 +48,16 @@ IMAGES = {
     "relief": ("aaron-pufal-humanitarian-relief-supplies", "Aaron Pufal standing among boxes of donated relief supplies"),
     "signing": ("aaron-pufal-chasing-legends-book-signing", "Aaron Pufal holding a copy of Chasing Legends in front of a motorcycle"),
     "captain": ("aaron-pufal-yacht-captain", "Aaron Pufal in his yacht captain's uniform"),
+    "studio": ("aaron-pufal-adv-cannonball-podcast-studio", "Aaron Pufal in the ADV Cannonball Podcast studio, seated beside the microphone"),
+    "podlogo": ("adv-cannonball-podcast-logo", "ADV Cannonball Podcast logo: an adventure motorcycle on a road at sunset"),
 }
+
+POD_AWARDS = [
+    ("dotCOMM Awards", "Gold Winner", "2025"),
+    ("MarCom Awards", "Gold Winner", "2025"),
+    ("AVA Digital Awards", "Gold Winner", "2026"),
+    ("The Communicator Awards", "Award of Excellence", ""),
+]
 
 AWARDS = [
     ("National Indie Excellence Awards", "Winner", "New Non-Fiction"),
@@ -133,6 +142,13 @@ def portrait(small=False, key="author", wide=False):
             cls += " wide"
         return f'<div class="{cls}"><img src="{src}" alt="{escape(alt)}" width="{w}" height="{h}" loading="lazy"></div>'
     return '<div class="portrait" role="img" aria-label="Portrait of Aaron Pufal">Author photo to come</div>'
+
+
+def pod_awards_list():
+    items = "".join(
+        f'<li><strong>{escape(n)}</strong><span><span class="result">{escape(r)}</span>{", " + escape(y) if y else ""}</span></li>'
+        for n, r, y in POD_AWARDS)
+    return f'<ul class="awards">{items}</ul>'
 
 
 def awards_list():
@@ -681,9 +697,30 @@ about = f"""
       {portrait(key="ev", wide=True)}
     </div>
     <div class="prose">
-      <p>Aaron first rode a Honda CB750F at 16 in Toronto. He is the founder and rally master of the <a href="{RALLY}" rel="noopener">ADV Cannonball Rally</a>, a coast to coast motorcycle endurance rally, and the host and producer of the <a href="{PODCAST}" rel="noopener">ADV Cannonball Podcast</a>. Guests have included Charley Boorman, along with long distance riders, record setters, authors and filmmakers.</p>
+      <p>Aaron first rode a Honda CB750F at 16 in Toronto. He is the founder and rally master of the <a href="{RALLY}" rel="noopener">ADV Cannonball Rally</a>, a coast to coast motorcycle endurance rally.</p>
       <p>In August 2026 he rode a 2021 Harley-Davidson LiveWire One from the Red Ball Garage in Manhattan to the Portofino Hotel in Redondo Beach in 100 hours and 17 minutes: 2,959 miles and 47 fast charges, on the first electric motorcycle he had ever ridden. The run was approved in advance by previous record holders and verified by GPS tracking. He told the story as a guest on the <a href="https://podcasts.apple.com/us/podcast/motorcycles-misfits/id687516909" rel="noopener">Motorcycles &amp; Misfits podcast</a> in October 2026. <a href="https://www.advcannonball.com/news/cannonball" rel="noopener">Read the full report</a>.</p>
       <p>He also runs the Motorcycle Book Club and the Motorcycle Film Club, has ridden to medals at ADV Baja rally events, and has covered the Isle of Man TT with media credentials.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="podcast-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="podcast-h">On the air</h2>
+      {portrait(key="studio", wide=True)}
+    </div>
+    <div class="prose">
+      <p>Aaron is the host and producer of the <a href="{PODCAST}" rel="noopener">ADV Cannonball Podcast</a>, and works as a member of the motorcycle media. He travels the world to record his interviews in person, sitting down with adventure motorcycle travelers, adventurers, and authors.</p>
+      <p>Those conversations became his first book, <a href="/chasing-legends/">Chasing Legends</a>.</p>
+      <div class="pod-awards">
+        <img class="pod-logo" src="/images/adv-cannonball-podcast-logo.jpg" alt="{escape(IMAGES["podlogo"][1])}" width="800" height="800" loading="lazy">
+        <div>
+          <h3>Podcast awards</h3>
+          {pod_awards_list()}
+        </div>
+      </div>
+      <div class="actions"><a class="btn ghost" href="{APPLE_POD}" rel="noopener">Listen on Apple Podcasts</a></div>
     </div>
   </div>
 </section>
@@ -711,13 +748,6 @@ about = f"""
     {awards_list()}
     <h3>Recommended reading</h3>
     {press_list()}
-    <h3>ADV Cannonball Podcast</h3>
-    <ul class="awards">
-      <li><strong>dotCOMM Awards</strong><span class="result">Winner</span></li>
-      <li><strong>MarCom Awards</strong><span class="result">Winner</span></li>
-      <li><strong>AVA Digital Awards</strong><span class="result">Winner</span></li>
-      <li><strong>Communicator Awards</strong><span class="result">Winner</span></li>
-    </ul>
   </div>
 </section>
 
@@ -748,6 +778,8 @@ IMG_SIGNING = "/images/aaron-pufal-chasing-legends-book-signing.jpg"
 IMG_TT = "/images/aaron-pufal-isle-of-man-tt.jpg"
 IMG_RELIEF = "/images/aaron-pufal-humanitarian-relief-supplies.jpg"
 IMG_EV = "/images/aaron-pufal-ev-cannonball-finish-portofino.jpg"
+IMG_STUDIO = "/images/aaron-pufal-adv-cannonball-podcast-studio.jpg"
+IMG_PODLOGO = "/images/adv-cannonball-podcast-logo.jpg"
 press = f"""
 <div class="page-head">
   <div class="wrap">
@@ -840,6 +872,8 @@ press = f"""
         <li><a href="{IMG_CL}">Chasing Legends cover</a></li>
         <li><a href="{IMG_AUTHOR}">Author photo</a></li>
         <li><a href="{IMG_PODCAST}">Aaron Pufal recording a podcast</a></li>
+        <li><a href="{IMG_STUDIO}">Aaron Pufal in the ADV Cannonball Podcast studio</a></li>
+        <li><a href="{IMG_PODLOGO}">ADV Cannonball Podcast logo</a></li>
         <li><a href="{IMG_SIGNING}">Aaron Pufal holding Chasing Legends</a></li>
         <li><a href="{IMG_TT}">Aaron Pufal at the Isle of Man TT</a></li>
         <li><a href="{IMG_EV}">Aaron Pufal at the Cannonball finish line, Portofino Hotel, Redondo Beach</a></li>
