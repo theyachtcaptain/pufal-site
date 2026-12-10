@@ -715,7 +715,7 @@ about = f"""
       <p>Aaron is the co-host and producer of the <a href="{PODCAST}" rel="noopener">ADV Cannonball Podcast</a>, and works as a member of the motorcycle media. He travels the world to record his interviews in person, sitting down with adventure motorcycle travelers, adventurers, and authors.</p>
       <p>Those conversations became his first book, <a href="/chasing-legends/">Chasing Legends</a>.</p>
       <div class="pod-listen">
-        <img class="pod-logo" src="/images/adv-cannonball-podcast-logo.jpg" alt="{escape(IMAGES["podlogo"][1])}" width="800" height="800" loading="lazy">
+        <img class="pod-logo" src="/images/adv-cannonball-podcast-logo.png" alt="{escape(IMAGES["podlogo"][1])}" width="347" height="360" loading="lazy">
         <a class="btn ghost" href="{APPLE_POD}" rel="noopener">Listen on Apple Podcasts</a>
       </div>
     </div>
@@ -778,7 +778,7 @@ IMG_TT = "/images/aaron-pufal-isle-of-man-tt.jpg"
 IMG_RELIEF = "/images/aaron-pufal-humanitarian-relief-supplies.jpg"
 IMG_EV = "/images/aaron-pufal-ev-cannonball-finish-portofino.jpg"
 IMG_STUDIO = "/images/aaron-pufal-adv-cannonball-podcast-studio.jpg"
-IMG_PODLOGO = "/images/adv-cannonball-podcast-logo.jpg"
+IMG_PODLOGO = "/images/adv-cannonball-podcast-logo.png"
 press = f"""
 <div class="page-head">
   <div class="wrap">

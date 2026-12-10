@@ -262,3 +262,7 @@ dl.specs dd { margin: 0; color: var(--ink); }
 .pod-listen .pod-logo { width: 6rem; flex: none; }
 .pod-listen { flex-wrap: nowrap; }
 @media (max-width: 30rem) { .pod-listen { gap: .9rem; } .pod-listen .pod-logo { width: 4.25rem; max-width: none; } .pod-listen .btn { padding-left: .9rem; padding-right: .9rem; } }
+
+.pod-logo { background: none; border-radius: 0; padding: 0; }
+.pod-listen .pod-logo { width: 7rem; }
+@media (max-width: 30rem) { .pod-listen .pod-logo { width: 5rem; } }
