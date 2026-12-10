@@ -70,6 +70,7 @@ PRESS = [
     ("Motorcycle News", "Recommended reading list", "https://www.motorcyclenews.com/bike-kit/accessories/more-motorcycle-book-reviews/"),
     ("ADVrider", "Book feature", "https://advrider.com/new-book-chasing-legends-with-adv-conversations"),
     ("Men's Insider", "Author feature", "https://mensinsider.com/chasing-legends-aaron-pufal-and-the-power-of-persistence"),
+    ("Associated Press", "Featured on the AP News wire", "https://apnews.com/press-release/marketersmedia/aaron-pufal-announces-the-release-of-chasing-legends-motorcycle-stories-from-the-podcast-trail-15bc6030544a9c5d48e5278a15969d10"),
 ]
 
 APPLE_POD = "https://podcasts.apple.com/us/podcast/adv-cannonball/id1785414451"
