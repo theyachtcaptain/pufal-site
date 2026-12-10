@@ -177,7 +177,7 @@ PERSON = {
     "url": f"{SITE}/",
     "jobTitle": "Author",
     "image": f"{SITE}/images/aaron-pufal-2024.jpg",
-    "description": "Nonfiction author, former yacht captain, rally master of the ADV Cannonball Rally and host of the ADV Cannonball Podcast.",
+    "description": "Nonfiction author, former yacht captain, rally master of the ADV Cannonball Rally and co-host of the ADV Cannonball Podcast.",
     "sameAs": [
         "https://www.advcannonball.com/aaron-pufal",
         AMAZON,
@@ -533,7 +533,7 @@ cl = f"""
       {portrait(key="podcast")}
     </div>
     <div class="prose">
-      <p>Aaron Pufal is the founder and rally master of the <a href="{RALLY}" rel="noopener">ADV Cannonball Rally</a> and the host and producer of the <a href="{PODCAST}" rel="noopener">ADV Cannonball Podcast</a>, where the conversations in this book began.</p>
+      <p>Aaron Pufal is the founder and rally master of the <a href="{RALLY}" rel="noopener">ADV Cannonball Rally</a> and the co-host and producer of the <a href="{PODCAST}" rel="noopener">ADV Cannonball Podcast</a>, where the conversations in this book began.</p>
       <div class="actions"><a class="btn ghost" href="/about/">Read the full biography</a><a class="btn ghost" href="{GOODREADS}" rel="noopener">Follow on Goodreads</a></div>
     </div>
   </div>
@@ -711,7 +711,7 @@ about = f"""
       {portrait(key="studio", wide=True)}
     </div>
     <div class="prose">
-      <p>Aaron is the host and producer of the <a href="{PODCAST}" rel="noopener">ADV Cannonball Podcast</a>, and works as a member of the motorcycle media. He travels the world to record his interviews in person, sitting down with adventure motorcycle travelers, adventurers, and authors.</p>
+      <p>Aaron is the co-host and producer of the <a href="{PODCAST}" rel="noopener">ADV Cannonball Podcast</a>, and works as a member of the motorcycle media. He travels the world to record his interviews in person, sitting down with adventure motorcycle travelers, adventurers, and authors.</p>
       <p>Those conversations became his first book, <a href="/chasing-legends/">Chasing Legends</a>.</p>
       <div class="pod-awards">
         <img class="pod-logo" src="/images/adv-cannonball-podcast-logo.jpg" alt="{escape(IMAGES["podlogo"][1])}" width="800" height="800" loading="lazy">
@@ -799,7 +799,7 @@ press = f"""
       <h3>Long</h3>
       <p>Aaron Pufal is a nonfiction author. His first book, Chasing Legends: Motorcycle Stories from the Podcast Trail, has won four independent publishing awards. His memoir, You Are Family, is released on December 24, 2026.</p>
       <p>He spent 25 years as a professional yacht captain for billionaires, royals, and heads of state, including two years in Dubai as captain of the yacht of a member of an Emirati royal family. In 2011, at the helm of the Marlow 61 Immunolin, he helped rescue five people and two dogs from the burning motor yacht Final Act off Hilton Head, South Carolina.</p>
-      <p>He is the founder and rally master of the ADV Cannonball Rally, a coast to coast motorcycle rally, and the host of the ADV Cannonball Podcast. In August 2026 he rode an electric motorcycle from Manhattan to Redondo Beach in 100 hours and 17 minutes.</p>
+      <p>He is the founder and rally master of the ADV Cannonball Rally, a coast to coast motorcycle rally, and the co-host of the ADV Cannonball Podcast. In August 2026 he rode an electric motorcycle from Manhattan to Redondo Beach in 100 hours and 17 minutes.</p>
       <p class="muted small">Both biographies may be reprinted. The full story is on the <a href="/about/">About page</a>.</p>
     </div>
   </div>
@@ -964,7 +964,7 @@ with open(os.path.join(PUB, "llms.txt"), "w") as f:
 
 > Official website of Aaron Pufal, nonfiction author. He wrote Chasing Legends: Motorcycle Stories from the Podcast Trail (out now) and You Are Family: A Yacht Captain, a Fixer, and a CIA Asset Inside the World of the Ultra Rich (release date December 24, 2026).
 
-Aaron Pufal spent more than two decades as a professional yacht captain. He is the founder and rally master of the ADV Cannonball Rally, host of the ADV Cannonball Podcast, and in August 2026 rode an electric motorcycle across the United States in 100 hours and 17 minutes.
+Aaron Pufal spent more than two decades as a professional yacht captain. He is the founder and rally master of the ADV Cannonball Rally, co-host of the ADV Cannonball Podcast, and in August 2026 rode an electric motorcycle across the United States in 100 hours and 17 minutes.
 
 ## Books
 
