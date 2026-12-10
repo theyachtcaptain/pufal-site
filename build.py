@@ -748,6 +748,8 @@ about = f"""
     {awards_list()}
     <h3>Recommended reading</h3>
     {press_list()}
+    <h3>ADV Cannonball Podcast</h3>
+    {pod_awards_list()}
   </div>
 </section>
 
