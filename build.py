@@ -360,7 +360,7 @@ def faq_section(items, hid, extra=""):
 """
 
 
-CL_BUY = f'<div class="actions" style="margin-top:1.8rem"><a class="btn" href="{AMAZON}" rel="noopener">Buy the paperback on Amazon</a><a class="btn ghost" href="{AUDIBLE}" rel="noopener">Listen on Audible</a><a class="btn ghost" href="{SIGNED}" rel="noopener">Get a signed copy</a><a class="btn ghost" href="{GOODREADS_CL}" rel="noopener">Rate it on Goodreads</a></div>'
+CL_BUY = f'<div class="actions" style="margin-top:1.8rem"><a class="btn buy" href="{AMAZON}" rel="noopener">Buy the paperback on Amazon</a><a class="btn ghost" href="{AUDIBLE}" rel="noopener">Listen on Audible</a><a class="btn ghost" href="{SIGNED}" rel="noopener">Get a signed copy</a><a class="btn ghost" href="{GOODREADS_CL}" rel="noopener">Rate it on Goodreads</a></div>'
 
 
 def faq_graph(items):
@@ -388,11 +388,32 @@ home = f"""
   </div>
 </div>
 
+<section class="feature" aria-labelledby="new-h">
+  <div class="wrap">
+    <h2 id="new-h" class="kicker">New release</h2>
+    <article class="book big">
+      <a href="/you-are-family/" aria-hidden="true" tabindex="-1">{cover("yaf", YAF_TITLE, YAF_SUB, alt_style=True, eager=True)}</a>
+      <div class="body">
+        <p class="status">Out now on Amazon</p>
+        <h3 class="book-title"><a href="/you-are-family/">{YAF_TITLE}</a></h3>
+        <p class="subtitle">{YAF_SUB}</p>
+        <p class="tagline">They call you family. The ending is already written.</p>
+        <p>A memoir of 25 years running yachts and estates for billionaires and a Gulf royal family, and of what it costs to be told you are one of them. Inside the American embassy in Abu Dhabi he was given no choice: cooperate with the CIA, or lose his visa.</p>
+        <p class="muted small">Two books in one cover: the memoir, and a security handbook written from the inside. 131 photographs, maps, and drawings.</p>
+        <div class="actions">
+          <a class="btn buy" href="{AMAZON_YAF}" rel="noopener">Buy You Are Family on Amazon</a>
+          <a class="btn ghost" href="/you-are-family/">About the book</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
 <section aria-labelledby="books-h">
   <div class="wrap">
-    <h2 id="books-h">Books</h2>
+    <h2 id="books-h" class="kicker">Also by Aaron Pufal</h2>
     <article class="book">
-      <a href="/chasing-legends/" aria-hidden="true" tabindex="-1">{cover("cl", CL_TITLE, CL_SUB, eager=True)}</a>
+      <a href="/chasing-legends/" aria-hidden="true" tabindex="-1">{cover("cl", CL_TITLE, CL_SUB)}</a>
       <div class="body">
         <p class="status">Out now in paperback and audiobook</p>
         <h3 class="book-title"><a href="/chasing-legends/">{CL_TITLE}</a></h3>
@@ -400,23 +421,10 @@ home = f"""
         <p>Four years of conversations with the people who defined adventure motorcycling, set down in one volume. Ted Simon, Elspeth Beard, Charley Boorman, Austin Vince and more.</p>
         <p class="muted small">Winner of the National Indie Excellence Award, the IndieReader Discovery Award and the International Impact Book Award.</p>
         <div class="actions">
-          <a class="btn" href="{AMAZON}" rel="noopener">Buy on Amazon</a>
+          <a class="btn buy" href="{AMAZON}" rel="noopener">Buy on Amazon</a>
           <a class="btn ghost" href="{AUDIBLE}" rel="noopener">Listen on Audible</a>
           <a class="btn ghost" href="{SIGNED}" rel="noopener">Get a signed copy</a>
           <a class="btn ghost" href="/chasing-legends/">About the book</a>
-        </div>
-      </div>
-    </article>
-    <article class="book">
-      <a href="/you-are-family/" aria-hidden="true" tabindex="-1">{cover("yaf", YAF_TITLE, YAF_SUB, alt_style=True)}</a>
-      <div class="body">
-        <p class="status">Out now on Amazon</p>
-        <h3 class="book-title"><a href="/you-are-family/">{YAF_TITLE}</a></h3>
-        <p class="subtitle">{YAF_SUB}</p>
-        <p>A memoir of 25 years running yachts and estates for billionaires and a Gulf royal family, and of what it costs to be told you are one of them.</p>
-        <div class="actions">
-          <a class="btn" href="{AMAZON_YAF}" rel="noopener">Buy on Amazon</a>
-          <a class="btn ghost" href="/you-are-family/">About the book</a>
         </div>
       </div>
     </article>
@@ -460,6 +468,7 @@ cl = f"""
     <p class="status">Out now in paperback and audiobook</p>
     <h1>{CL_TITLE}</h1>
     <p class="sub">{CL_SUB}</p>
+    <div class="actions"><a class="btn buy" href="{AMAZON}" rel="noopener">Buy on Amazon</a></div>
   </div>
 </div>
 
@@ -471,7 +480,7 @@ cl = f"""
       <p>Each chapter profiles a rider, writer or filmmaker who helped shape adventure motorcycling: the people who rode around the world before there was a map for it, and the ones still out there now. The stories are drawn from long conversations recorded for the podcast, and they keep the detail that only a long conversation gets you.</p>
       <p>It is written for riders, and for anyone who likes true stories about people who went a long way on purpose.</p>
       <div class="actions">
-        <a class="btn" href="{AMAZON}" rel="noopener">Buy the paperback on Amazon</a>
+        <a class="btn buy" href="{AMAZON}" rel="noopener">Buy the paperback on Amazon</a>
         <a class="btn ghost" href="{AUDIBLE}" rel="noopener">Listen on Audible</a>
         <a class="btn ghost" href="{SIGNED}" rel="noopener">Get a signed copy</a>
       </div>
@@ -573,6 +582,7 @@ yaf = f"""
     <p class="status">Out now on Amazon</p>
     <h1>{YAF_TITLE}</h1>
     <p class="sub">{YAF_SUB}</p>
+    <div class="actions"><a class="btn buy" href="{AMAZON_YAF}" rel="noopener">Buy on Amazon</a></div>
   </div>
 </div>
 
@@ -587,7 +597,7 @@ yaf = f"""
       <p>Its final part is a handbook on physical security, network security, and cybersecurity, written from the perspective of the people who do the work: yacht captains, estate managers, private jet crews, and security professionals, with lessons that apply just as well to executives, decision makers, and lawyers in the corporate world.</p>
       <p class="muted small">Two books in one cover. Includes 131 photographs, maps, and drawings. By the award winning author of <a href="/chasing-legends/">Chasing Legends</a>.</p>
       <div class="actions">
-        <a class="btn" href="{AMAZON_YAF}" rel="noopener">Buy You Are Family on Amazon</a>
+        <a class="btn buy" href="{AMAZON_YAF}" rel="noopener">Buy You Are Family on Amazon</a>
         <a class="btn ghost" href="/contact/">Media and review copies</a>
       </div>
     </div>
