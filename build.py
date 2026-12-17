@@ -205,6 +205,8 @@ BOOK_CL = {
     "award": [f"{n}: {r}, {c}" for n, r, c in AWARDS],
     "workExample": [
         {"@type": "Book", "bookFormat": "https://schema.org/Paperback", "isbn": "9781067377304", "url": AMAZON},
+        {"@type": "Book", "bookFormat": "https://schema.org/Hardcover", "url": AMAZON},
+        {"@type": "Book", "bookFormat": "https://schema.org/EBook", "url": AMAZON},
         {"@type": "Audiobook", "bookFormat": "https://schema.org/AudiobookFormat", "url": AUDIBLE},
     ],
 }
@@ -226,8 +228,6 @@ BOOK_YAF = {
     "workExample": [
         {"@type": "Book", "bookFormat": "https://schema.org/Paperback", "isbn": "9781067377342"},
         {"@type": "Book", "bookFormat": "https://schema.org/Hardcover", "isbn": "9781067377359"},
-        {"@type": "Book", "bookFormat": "https://schema.org/EBook", "isbn": "9781067377366"},
-        {"@type": "Audiobook", "bookFormat": "https://schema.org/AudiobookFormat", "isbn": "9781067377373"},
     ],
 }
 
@@ -324,8 +324,8 @@ FAQ_CL = [
      "Chasing Legends: Motorcycle Stories from the Podcast Trail profiles the people who shaped adventure motorcycling. It is drawn from Aaron Pufal's conversations with them on the ADV Cannonball Podcast."),
     ("Who is in the book?",
      "Ted Simon, Elspeth Beard, Charley Boorman, Austin Vince, Sam Manicom, Claudio von Planta, Sterling Noren, Lyndon Poskitt, and many more. The full list, with a link to each podcast conversation, is on this page."),
-    ("Is there an audiobook?",
-     "Yes. Chasing Legends is available as a paperback on Amazon and as an audiobook on Audible."),
+    ("What formats is Chasing Legends available in?",
+     "Paperback, hardcover, eBook, and audiobook. It is sold in stores and on Amazon, and the audiobook is on Audible."),
     ("Can I get a signed copy?",
      "Yes. Signed paperbacks are sold through the ADV Cannonball store at advcannonball.com."),
     ("What awards has Chasing Legends won?",
@@ -351,7 +351,7 @@ FAQ_YAF = [
     ("Who is the Iowa family in You Are Family?",
      "The author spent fourteen years working for the Lauridsen family of Iowa. The chapter How to Buy a Governor covers the thirteen million dollars the family put behind the campaign of Rob Sand, elected governor of Iowa in November 2026, and a toast to owning the White House within the decade."),
     ("Where can I buy You Are Family?",
-     "You Are Family is on Amazon now and will be in bookstores in 2027."),
+     "You Are Family is available in paperback and hardcover, in stores and on Amazon."),
 ]
 
 
@@ -367,7 +367,7 @@ def faq_section(items, hid, extra="", heading="Questions"):
 """
 
 
-CL_BUY = f'<div class="actions" style="margin-top:1.8rem"><a class="btn buy" href="{AMAZON}" rel="noopener">Buy the paperback on Amazon</a><a class="btn ghost" href="{AUDIBLE}" rel="noopener">Listen on Audible</a><a class="btn ghost" href="{SIGNED}" rel="noopener">Get a signed copy</a><a class="btn ghost" href="{GOODREADS_CL}" rel="noopener">Rate it on Goodreads</a></div>'
+CL_BUY = f'<div class="actions" style="margin-top:1.8rem"><a class="btn buy" href="{AMAZON}" rel="noopener">Buy on Amazon</a><a class="btn ghost" href="{AUDIBLE}" rel="noopener">Listen on Audible</a><a class="btn ghost" href="{SIGNED}" rel="noopener">Get a signed copy</a><a class="btn ghost" href="{GOODREADS_CL}" rel="noopener">Rate it on Goodreads</a></div>'
 
 
 def faq_graph(items):
@@ -401,7 +401,7 @@ home = f"""
     <article class="book big">
       <a href="/you-are-family/" aria-hidden="true" tabindex="-1">{cover("yaf", YAF_TITLE, YAF_SUB, alt_style=True, eager=True)}</a>
       <div class="body">
-        <p class="status">Out now on Amazon</p>
+        <p class="status">Out now in paperback and hardcover</p>
         <h3 class="book-title"><a href="/you-are-family/">{YAF_TITLE}</a></h3>
         <p class="subtitle">{YAF_SUB}</p>
         <p class="tagline">They call you family. The ending is already written.</p>
@@ -422,7 +422,7 @@ home = f"""
     <article class="book">
       <a href="/chasing-legends/" aria-hidden="true" tabindex="-1">{cover("cl", CL_TITLE, CL_SUB)}</a>
       <div class="body">
-        <p class="status">Out now in paperback and audiobook</p>
+        <p class="status">Out now in paperback, hardcover, eBook, and audiobook</p>
         <h3 class="book-title"><a href="/chasing-legends/">{CL_TITLE}</a></h3>
         <p class="subtitle">{CL_SUB}</p>
         <p>Four years of conversations with the people who defined adventure motorcycling, set down in one volume. Ted Simon, Elspeth Beard, Charley Boorman, Austin Vince and more.</p>
@@ -472,7 +472,7 @@ names = "".join(
 cl = f"""
 <div class="page-head">
   <div class="wrap">
-    <p class="status">Out now in paperback and audiobook</p>
+    <p class="status">Out now in paperback, hardcover, eBook, and audiobook</p>
     <h1>{CL_TITLE}</h1>
     <p class="sub">{CL_SUB}</p>
     <div class="actions"><a class="btn buy" href="{AMAZON}" rel="noopener">Buy on Amazon</a></div>
@@ -487,7 +487,7 @@ cl = f"""
       <p>Each chapter profiles a rider, writer or filmmaker who helped shape adventure motorcycling: the people who rode around the world before there was a map for it, and the ones still out there now. The stories are drawn from long conversations recorded for the podcast, and they keep the detail that only a long conversation gets you.</p>
       <p>It is written for riders, and for anyone who likes true stories about people who went a long way on purpose.</p>
       <div class="actions">
-        <a class="btn buy" href="{AMAZON}" rel="noopener">Buy the paperback on Amazon</a>
+        <a class="btn buy" href="{AMAZON}" rel="noopener">Buy on Amazon</a>
         <a class="btn ghost" href="{AUDIBLE}" rel="noopener">Listen on Audible</a>
         <a class="btn ghost" href="{SIGNED}" rel="noopener">Get a signed copy</a>
       </div>
@@ -570,8 +570,8 @@ cl = f"""
         <dt>Title</dt><dd>{CL_TITLE}: {CL_SUB}</dd>
         <dt>Author</dt><dd><a href="/about/">Aaron Pufal</a></dd>
         <dt>Category</dt><dd>Nonfiction, motorcycling, adventure travel</dd>
-        <dt>Formats</dt><dd>Paperback, audiobook</dd>
-        <dt>Where to buy</dt><dd><a href="{AMAZON}" rel="noopener">Amazon</a>, <a href="{AUDIBLE}" rel="noopener">Audible</a>, <a href="{SIGNED}" rel="noopener">signed copies from the ADV Cannonball store</a></dd>
+        <dt>Formats</dt><dd>Paperback, hardcover, eBook, audiobook</dd>
+        <dt>Where to buy</dt><dd>In stores, on <a href="{AMAZON}" rel="noopener">Amazon</a>, on <a href="{AUDIBLE}" rel="noopener">Audible</a>, and <a href="{SIGNED}" rel="noopener">signed from the ADV Cannonball store</a></dd>
       </dl>
       <p class="muted small">Booksellers, libraries and media: <a href="/contact/">get in touch</a>.</p>
     </div>
@@ -579,14 +579,14 @@ cl = f"""
 </section>
 """
 page("/chasing-legends/", "Chasing Legends: Motorcycle Stories from the Podcast Trail | Aaron Pufal",
-     "Chasing Legends by Aaron Pufal: award winning profiles of Ted Simon, Elspeth Beard, Charley Boorman, Austin Vince and the people who shaped adventure motorcycling. Paperback and audiobook.",
+     "Chasing Legends by Aaron Pufal: award winning profiles of Ted Simon, Elspeth Beard, Charley Boorman, Austin Vince and the people who shaped adventure motorcycling. Paperback, hardcover, eBook, and audiobook.",
      cl, [PERSON, BOOK_CL, faq_graph(FAQ_CL), crumbs(CL_TITLE, "/chasing-legends/")], og_type="book", og_image_key="cl")
 
 # ---------------------------------------------------------------- You Are Family
 yaf = f"""
 <div class="page-head">
   <div class="wrap">
-    <p class="status">On Amazon now. In bookstores in 2027.</p>
+    <p class="status">Out now in paperback and hardcover, in stores and on Amazon</p>
     <h1>{YAF_TITLE}</h1>
     <p class="sub">{YAF_SUB}</p>
     <div class="actions"><a class="btn buy" href="{AMAZON_YAF}" rel="noopener">Get the book on Amazon</a></div>
@@ -604,7 +604,7 @@ yaf = f"""
       <p class="muted small">The book includes more than 100 photographs, maps, and drawings. By the award-winning author of <a href="/chasing-legends/">Chasing Legends</a>.</p>
       <div class="actions buy-row">
         <a class="btn buy" href="{AMAZON_YAF}" rel="noopener">Get the book on Amazon</a>
-        <span class="buy-note">On Amazon now. In bookstores in 2027.</span>
+        <span class="buy-note">Paperback and hardcover. In stores and on Amazon.</span>
       </div>
     </div>
   </div>
@@ -650,7 +650,7 @@ yaf = f"""
       <p>The last chapter, The Long Game, covers the long game of influence and kompromat played by Russia and China: how Russian influence reached the money behind the Democrat who is now governor of Iowa, and how it has already paid off inside the White House today. It also contains the author's view of the long-running claim that Russia holds compromising material on Donald Trump. As a 25-year insider, this is my opinion, based on my analysis: the method is one the author knows from the inside, and a scheme of that kind is not outside the realm of possibility.</p>
       <div class="actions buy-row">
         <a class="btn buy" href="{AMAZON_YAF}" rel="noopener">Get the book on Amazon</a>
-        <span class="buy-note">On Amazon now. In bookstores in 2027.</span>
+        <span class="buy-note">Paperback and hardcover. In stores and on Amazon.</span>
       </div>
     </div>
   </div>
@@ -685,12 +685,11 @@ yaf = f"""
         <dt>Author</dt><dd><a href="/about/">Aaron Pufal</a></dd>
         <dt>Category</dt><dd>Memoir, nonfiction</dd>
         <dt>Release</dt><dd>December 2026</dd>
-        <dt>Where to buy</dt><dd><a href="{AMAZON_YAF}" rel="noopener">Amazon</a> now. In bookstores in 2027.</dd>
+        <dt>Formats</dt><dd>Paperback, hardcover</dd>
+        <dt>Where to buy</dt><dd>In stores and on <a href="{AMAZON_YAF}" rel="noopener">Amazon</a></dd>
         <dt>Illustrations</dt><dd>More than 100 photographs, maps, and drawings</dd>
         <dt>Paperback</dt><dd>ISBN 978-1-0673773-4-2</dd>
         <dt>Hardcover</dt><dd>ISBN 978-1-0673773-5-9</dd>
-        <dt>eBook</dt><dd>ISBN 978-1-0673773-6-6</dd>
-        <dt>Audiobook</dt><dd>ISBN 978-1-0673773-7-3</dd>
       </dl>
       <p class="muted small"><a href="/contact/">Media and review copy requests</a></p>
     </div>
@@ -863,16 +862,16 @@ press = f"""
         <dt>Full title</dt><dd>{CL_TITLE}: {CL_SUB}</dd>
         <dt>What it is</dt><dd>Profiles of the people who shaped adventure motorcycling, drawn from the author's podcast conversations with them</dd>
         <dt>Status</dt><dd>Out now</dd>
-        <dt>Formats</dt><dd>Paperback, audiobook</dd>
-        <dt>Where to buy</dt><dd><a href="{AMAZON}" rel="noopener">Amazon</a>, <a href="{AUDIBLE}" rel="noopener">Audible</a>, <a href="{SIGNED}" rel="noopener">signed copies from the ADV Cannonball store</a></dd>
+        <dt>Formats</dt><dd>Paperback, hardcover, eBook, audiobook</dd>
+        <dt>Where to buy</dt><dd>In stores, on <a href="{AMAZON}" rel="noopener">Amazon</a>, on <a href="{AUDIBLE}" rel="noopener">Audible</a>, and <a href="{SIGNED}" rel="noopener">signed from the ADV Cannonball store</a></dd>
       </dl>
       <h3><a href="/you-are-family/">{YAF_TITLE}</a></h3>
       <dl class="specs">
         <dt>Full title</dt><dd>{YAF_TITLE}: {YAF_SUB}</dd>
         <dt>What it is</dt><dd>A memoir of 25 years as a yacht captain, estate manager, and fixer for the very wealthy, followed by a security handbook written from the inside</dd>
         <dt>Status</dt><dd>Out now, released December 2026</dd>
-        <dt>Where to buy</dt><dd><a href="{AMAZON_YAF}" rel="noopener">Amazon</a></dd>
-        <dt>Formats</dt><dd>Paperback, hardcover, eBook, audiobook</dd>
+        <dt>Where to buy</dt><dd>In stores and on <a href="{AMAZON_YAF}" rel="noopener">Amazon</a></dd>
+        <dt>Formats</dt><dd>Paperback, hardcover</dd>
         <dt>Illustrations</dt><dd>More than 100 photographs, maps, and drawings</dd>
         <dt>Review copies</dt><dd><a href="/contact/">Ask Aaron</a></dd>
       </dl>
@@ -1019,8 +1018,8 @@ Aaron Pufal spent more than two decades as a professional yacht captain. He is t
 
 ## Books
 
-- [Chasing Legends]({SITE}/chasing-legends/): Profiles of the people who shaped adventure motorcycling, including Ted Simon, Elspeth Beard, Charley Boorman and Austin Vince. Paperback and audiobook. Buy: {AMAZON} Signed copies: {SIGNED}
-- [You Are Family]({SITE}/you-are-family/): Memoir of 25 years as a yacht captain, estate manager, and fixer for billionaires and an Emirati royal family. Out now on Amazon: {AMAZON_YAF}
+- [Chasing Legends]({SITE}/chasing-legends/): Profiles of the people who shaped adventure motorcycling, including Ted Simon, Elspeth Beard, Charley Boorman and Austin Vince. Paperback, hardcover, eBook, and audiobook, in stores and on Amazon. Buy: {AMAZON} Signed copies: {SIGNED}
+- [You Are Family]({SITE}/you-are-family/): Memoir of 25 years as a yacht captain, estate manager, and fixer for billionaires and an Emirati royal family. Paperback and hardcover, in stores and on Amazon: {AMAZON_YAF}
 
 ## Awards for Chasing Legends
 
