@@ -293,3 +293,7 @@ h2.kicker { font-size: 1rem; font-stretch: 100%; font-weight: 700; color: var(--
 .buy-row { align-items: center; }
 .buy-note { font-family: var(--sans); font-size: .95rem; font-weight: 600; color: var(--muted); }
 .prose h3.first { margin-top: 0; }
+
+.member { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 1rem; }
+.member img { width: 8.5rem; height: auto; flex: none; display: block; }
+.member p { margin: 0; max-width: 28rem; }

@@ -181,6 +181,7 @@ PERSON = {
     "jobTitle": "Author",
     "image": f"{SITE}/images/aaron-pufal-2024.jpg",
     "description": "Nonfiction author, former yacht captain, rally master of the ADV Cannonball Rally and co-host of the ADV Cannonball Podcast.",
+    "memberOf": {"@type": "Organization", "name": "Canadian Authors Association", "url": "https://canadianauthors.org/"},
     "sameAs": [
         "https://www.advcannonball.com/aaron-pufal",
         AMAZON,
@@ -793,6 +794,11 @@ about = f"""
     {pod_awards_list()}
     <h3>Recommended reading</h3>
     {press_list()}
+    <h3>Memberships</h3>
+    <div class="member">
+      <a href="https://canadianauthors.org/" rel="noopener"><img src="/images/canadian-authors-association-member-aaron-pufal.png" alt="Proud member of Canadian Authors badge" width="202" height="202" loading="lazy"></a>
+      <p>Aaron Pufal is a member of the <a href="https://canadianauthors.org/" rel="noopener">Canadian Authors Association</a>.</p>
+    </div>
   </div>
 </section>
 
@@ -920,6 +926,7 @@ press = f"""
         <li><a href="{IMG_PODCAST}">Aaron Pufal recording a podcast</a></li>
         <li><a href="{IMG_STUDIO}">Aaron Pufal in the ADV Cannonball Podcast studio</a></li>
         <li><a href="{IMG_PODLOGO}">ADV Cannonball Podcast logo</a></li>
+        <li><a href="/images/canadian-authors-association-member-aaron-pufal.png">Canadian Authors Association member badge</a></li>
         <li><a href="{IMG_SIGNING}">Aaron Pufal holding Chasing Legends</a></li>
         <li><a href="{IMG_TT}">Aaron Pufal at the Isle of Man TT</a></li>
         <li><a href="{IMG_EV}">Aaron Pufal at the Cannonball finish line, Portofino Hotel, Redondo Beach</a></li>
