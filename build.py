@@ -3,7 +3,7 @@
 
 Naming rules for this site (from the You Are Family book project):
 - The Gulf principal Aaron worked for is never named, and his yacht is never named.
-  (The Marlow 61 Immunolin from the Final Act rescue is fine to name.)
+  (The Marlow 61 ImmunoLin from the Final Act rescue is fine to name.)
   Say "a member of an Emirati royal family" or "an Emirati sheikh", and "the yacht".
   Working for the royal family is a selling point of the book, so do say it. The words "royal" and "royalty" are fine in general;
   just never name that one boat or specific members of the royal family.
@@ -24,7 +24,7 @@ PUB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "public")
 TODAY = date.today().isoformat()
 
 AMAZON = "https://www.amazon.com/dp/1067377301"
-AMAZON_YAF = "https://a.co/d/001HenvM"
+AMAZON_YAF = "https://a.co/d/00m2lfCM"
 AUDIBLE = "https://www.audible.com/pd/Chasing-Legends-Audiobook/B0GYQ9BGVC"
 SIGNED = "https://www.advcannonball.com/registration/p/chasing-legends-motorcycle-stories-from-the-podcast-trail-book-paperback"
 RALLY = "https://www.advcannonball.com/"
@@ -41,14 +41,14 @@ YAF_SUB = "A Yacht Captain, a Fixer, and a CIA Asset Inside the World of the Ult
 
 IMAGES = {
     "cl": ("chasing-legends-book-cover", "Cover of Chasing Legends: Motorcycle Stories from the Podcast Trail by Aaron Pufal"),
-    "yaf": ("you-are-family-by-aaron-pufal-book-cover", "Cover of You Are Family, a memoir by Aaron Pufal"),
+    "yaf": ("you-are-family-by-aaron-pufal-book-cover", "Cover of You Are Family by Aaron Pufal, showing a motor yacht on fire at sea"),
     "author": ("aaron-pufal-2024", "Aaron Pufal, author of Chasing Legends and You Are Family, in motorcycle riding gear"),
     "podcast": ("aaron-pufal-podcast-recording", "Aaron Pufal at the microphone, wearing headphones, recording a podcast"),
     "ev": ("aaron-pufal-ev-cannonball-finish-portofino", "Aaron Pufal with the Harley-Davidson LiveWire One at the Cannonball finish line marker, Portofino Hotel, Redondo Beach"),
     "tt": ("aaron-pufal-isle-of-man-tt", "Aaron Pufal in an ADV Cannonball jersey, holding a camera, at the Isle of Man TT"),
     "relief": ("aaron-pufal-humanitarian-relief-supplies", "Aaron Pufal standing among boxes of donated relief supplies"),
     "signing": ("aaron-pufal-chasing-legends-book-signing", "Aaron Pufal holding a copy of Chasing Legends in front of a motorcycle"),
-    "captain": ("aaron-pufal-yacht-captain", "Aaron Pufal in his yacht captain's uniform"),
+    "captain": ("aaron-pufal-yacht-captain", "Aaron Pufal, author of You Are Family, in his yacht captain's uniform"),
     "studio": ("aaron-pufal-adv-cannonball-podcast-studio", "Aaron Pufal in the ADV Cannonball Podcast studio, seated beside the microphone"),
     "podlogo": ("adv-cannonball-podcast-logo", "ADV Cannonball Podcast logo: an adventure motorcycle on a road at sunset"),
 }
@@ -219,7 +219,9 @@ BOOK_YAF = {
     "genre": ["Memoir", "Nonfiction"],
     "datePublished": "2026-12",
     "sameAs": [AMAZON_YAF],
-    "description": "A memoir of 25 years as a yacht captain, estate manager, and fixer for billionaires and an Emirati royal family. Out now on Amazon.",
+    "description": "Aaron Pufal's memoir of 25 years as a superyacht captain, fixer, and CIA asset for billionaires and royalty, with a counterintelligence handbook. On Amazon.",
+    "image": f"{SITE}/images/you-are-family-by-aaron-pufal-book-cover.jpg",
+    "keywords": "CIA memoir, superyacht captain, fixer, kompromat, counterintelligence handbook, Hurricane Otis, Motor Yacht Litos, Northern Marine, Fraser Yachts, Iowa governor",
     "workExample": [
         {"@type": "Book", "bookFormat": "https://schema.org/Paperback", "isbn": "9781067377342"},
         {"@type": "Book", "bookFormat": "https://schema.org/Hardcover", "isbn": "9781067377359"},
@@ -237,7 +239,9 @@ NAV = [
 ]
 
 
-def page(path, title, desc, body, graph, og_type="website", og_image_key=None):
+def page(path, title, desc, body, graph, og_type="website", og_image_key=None, og_title=None, og_desc=None):
+    og_title = og_title or title
+    og_desc = og_desc or desc
     canonical = SITE + path
     cur = ' aria-current="page"'
     nav = "".join(
@@ -262,8 +266,8 @@ def page(path, title, desc, body, graph, og_type="website", og_image_key=None):
 <link rel="canonical" href="{canonical}">
 <meta property="og:site_name" content="Aaron Pufal">
 <meta property="og:type" content="{og_type}">
-<meta property="og:title" content="{escape(title)}">
-<meta property="og:description" content="{escape(desc)}">
+<meta property="og:title" content="{escape(og_title)}">
+<meta property="og:description" content="{escape(og_desc)}">
 <meta property="og:url" content="{canonical}">
 {og_img}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -330,30 +334,32 @@ FAQ_CL = [
 ]
 FAQ_YAF = [
     ("What is You Are Family about?",
-     "You Are Family is Aaron Pufal's memoir of 25 years as a yacht captain, estate manager, and fixer for billionaires and an Emirati royal family. A second part, Kompromat, is a security handbook written from the inside."),
-    ("Is You Are Family out?",
-     "Yes. You Are Family was released in December 2026 and is available now on Amazon."),
+     "You Are Family is Aaron Pufal's memoir of twenty-five years as a yacht captain, estate manager, and fixer for billionaires and royalty, including the years he was a CIA asset in the United Arab Emirates. It is two books in one: the memoir, and Kompromat, a counterintelligence handbook on physical security, network security, cybersecurity, and the honeypot."),
+    ("Who is Aaron Pufal?",
+     "Aaron Pufal is an award-winning author, co-host of the ADV Cannonball Podcast, and founder of the ADV Cannonball Rally. Before that he spent twenty-five years as a yacht captain, estate manager, and fixer. His first book, Chasing Legends: Motorcycle Stories from the Podcast Trail, won the 2026 National Indie Excellence Award for New Non-Fiction."),
+    ("Is You Are Family a true story?",
+     "Yes. It is a first-person memoir with more than 100 photographs, maps, and drawings. The author calls it a record, not a tell-all, kept by a man who never signed a non-disclosure agreement."),
+    ("What happened to the Motor Yacht Litos in Hurricane Otis?",
+     "The Litos was a 98-foot motor yacht the author ran from Florida through the Panama Canal to Acapulco. In 2023, years after he left her, she went down in Hurricane Otis with her four crew. The book tells that night hour by hour and follows the search that came after."),
+    ("Which yacht capsized at its launch on national television?",
+     "The Blood Baron, an 85-foot, ten-million-dollar expedition yacht built at the Northern Marine shipyard and renamed Baaden, capsized at her launch in 2014 on national television. The book covers the build, the handover of its management to Fraser Yachts, the National Transportation Safety Board's findings, and the lawsuit that followed."),
+    ("What is the Kompromat handbook?",
+     "Kompromat is the second book inside You Are Family: eleven short chapters on protecting a principal, a yacht, and an estate, and on the honeypot, the phone in your pocket, the wrench attack, and the worst hour. It is written for yacht captains, estate managers, private jet crews, and security professionals, with lessons for executives, decision makers, and lawyers."),
+    ("Does the book cover Donald Trump, Russia, and kompromat?",
+     "Yes. The last chapter, The Long Game, covers the long game of influence and kompromat played by Russia and China. It gives the author's opinion, as a 25-year insider trained to collect compromising material, on the claim that Russia holds kompromat on Donald Trump: a scheme of that kind is not outside the realm of possibility."),
+    ("Who is the Iowa family in You Are Family?",
+     "The author spent fourteen years working for the Lauridsen family of Iowa. The chapter How to Buy a Governor covers the thirteen million dollars the family put behind the campaign of Rob Sand, elected governor of Iowa in November 2026, and a toast to owning the White House within the decade."),
     ("Where can I buy You Are Family?",
-     "On Amazon. The buy button on this page goes straight to the listing."),
-    ("What formats does it come in?",
-     "Paperback, hardcover, eBook, and audiobook editions. The Amazon listing shows which are available today."),
-    ("Is it a tell-all?",
-     "No. It is not a tell-all, it is a record."),
-    ("Who is the handbook for?",
-     "Yacht captains, estate managers, private jet crews, and security professionals, and just as much executives, decision makers, and lawyers in the corporate world."),
-    ("Are there photographs?",
-     "Yes. The book contains 131 photographs, maps, and drawings."),
-    ("How do media and booksellers get a review copy?",
-     "Write to Aaron through the contact page of this website."),
+     "You Are Family is on Amazon now and will be in bookstores in 2027."),
 ]
 
 
-def faq_section(items, hid, extra=""):
+def faq_section(items, hid, extra="", heading="Questions"):
     rows = "".join(f"<h3>{escape(q)}</h3><p>{escape(a)}</p>" for q, a in items)
     return f"""
 <section aria-labelledby="{hid}">
   <div class="wrap split">
-    <h2 id="{hid}">Questions</h2>
+    <h2 id="{hid}">{escape(heading)}</h2>
     <div class="prose faq">{rows}{extra}</div>
   </div>
 </section>
@@ -399,9 +405,9 @@ home = f"""
         <p class="subtitle">{YAF_SUB}</p>
         <p class="tagline">They call you family. The ending is already written.</p>
         <p>A memoir of 25 years running yachts and estates for billionaires and a Gulf royal family, and of what it costs to be told you are one of them. Inside the American embassy in Abu Dhabi he was given no choice: cooperate with the CIA, or lose his visa.</p>
-        <p class="muted small">Two books in one cover: the memoir, and a security handbook written from the inside. 131 photographs, maps, and drawings.</p>
+        <p class="muted small">Two books in one cover: the memoir, and a counterintelligence handbook written from the inside. More than 100 photographs, maps, and drawings.</p>
         <div class="actions">
-          <a class="btn buy" href="{AMAZON_YAF}" rel="noopener">Buy You Are Family on Amazon</a>
+          <a class="btn buy" href="{AMAZON_YAF}" rel="noopener">Get the book on Amazon</a>
           <a class="btn ghost" href="/you-are-family/">About the book</a>
         </div>
       </div>
@@ -579,10 +585,10 @@ page("/chasing-legends/", "Chasing Legends: Motorcycle Stories from the Podcast 
 yaf = f"""
 <div class="page-head">
   <div class="wrap">
-    <p class="status">Out now on Amazon</p>
+    <p class="status">On Amazon now. In bookstores in 2027.</p>
     <h1>{YAF_TITLE}</h1>
     <p class="sub">{YAF_SUB}</p>
-    <div class="actions"><a class="btn buy" href="{AMAZON_YAF}" rel="noopener">Buy on Amazon</a></div>
+    <div class="actions"><a class="btn buy" href="{AMAZON_YAF}" rel="noopener">Get the book on Amazon</a></div>
   </div>
 </div>
 
@@ -590,15 +596,14 @@ yaf = f"""
   <div class="wrap book">
     {cover("yaf", YAF_TITLE, YAF_SUB, alt_style=True, eager=True)}
     <div class="body">
-      <p class="subtitle">They call you family. The ending is already written.</p>
-      <p>Aaron Pufal spent twenty-five years captaining superyachts and solving problems for billionaires and royalty. Inside the American embassy in Abu Dhabi he was given no choice: cooperate with the CIA and report on the guests who came aboard, or lose his visa. He was still reporting in the summer of 2006, when Israel and Hezbollah went to war.</p>
-      <p>You Are Family tells that story alongside a yacht captain's account of the sea: saving five people from the burning motoryacht Final Act off Hilton Head; a jet ski rescue off Belize in the middle of the night; the Litos, which sank with its crew in Hurricane Otis at Acapulco; and the capsize of a yacht he had managed building, during its launch.</p>
-      <p>It covers the money behind an Iowa governor's race that was presented as grassroots, and how to buy a governor and the White House. It is a record, not a tell-all.</p>
-      <p>Its final part is a handbook on physical security, network security, and cybersecurity, written from the perspective of the people who do the work: yacht captains, estate managers, private jet crews, and security professionals, with lessons that apply just as well to executives, decision makers, and lawyers in the corporate world.</p>
-      <p class="muted small">Two books in one cover. Includes 131 photographs, maps, and drawings. By the award winning author of <a href="/chasing-legends/">Chasing Legends</a>.</p>
-      <div class="actions">
-        <a class="btn buy" href="{AMAZON_YAF}" rel="noopener">Buy You Are Family on Amazon</a>
-        <a class="btn ghost" href="/contact/">Media and review copies</a>
+      <p class="tagline">They call you family. The ending is already written.</p>
+      <p>You Are Family is Aaron Pufal's memoir of twenty-five years as a yacht captain, estate manager, and fixer in the private service of the ultra-wealthy, including his years as a CIA asset.</p>
+      <p>It is two books in one: a memoir told in a prologue, twenty chapters in three parts, and an epilogue, and Kompromat, a counterintelligence handbook in eleven chapters.</p>
+      <p>It runs from Abu Dhabi and Dubai to Acapulco, Iowa, Lviv, and Aspen, and ends with a severance that came to a fraction of what he had been promised. Its central question is what loyalty is worth when only one side is ever asked to pay for it.</p>
+      <p class="muted small">The book includes more than 100 photographs, maps, and drawings. By the award-winning author of <a href="/chasing-legends/">Chasing Legends</a>.</p>
+      <div class="actions buy-row">
+        <a class="btn buy" href="{AMAZON_YAF}" rel="noopener">Get the book on Amazon</a>
+        <span class="buy-note">On Amazon now. In bookstores in 2027.</span>
       </div>
     </div>
   </div>
@@ -611,25 +616,23 @@ yaf = f"""
       {portrait(key="captain")}
     </div>
     <div class="prose">
-      <p>A memoir of twenty-five years at sea and in the private service of the ultra-wealthy, told in a prologue, twenty chapters in three parts, and an epilogue. It runs from Abu Dhabi and Dubai to Acapulco, Iowa, Lviv, and Aspen, and ends with a severance that came to a fraction of what he had been promised. Its central question is what loyalty is worth when only one side is ever asked to pay for it.</p>
-
-      <h3>Prologue: Lock 13</h3>
+      <h3 class="first">Prologue: Lock 13</h3>
       <p>The book opens at a lock on the Erie Canal. Sixteen years earlier the author brought a billionaire's yacht up through it. Now he is parked on the gravel above the lock wall in a van, reading one more message from a reader of his first book asking why he never told his own story.</p>
 
-      <h3>Part One: The Asset</h3>
+      <h3>Part One: The Asset (chapters 1 to 9)</h3>
       <p>While captaining a large tri-deck yacht for a sheikh of the UAE's ruling family, the author walked into the American embassy in Abu Dhabi to apply for a fiancé visa and was given no choice: cooperate with the CIA, or the visa would never come. From then on he reported on his employer and on the guests who came aboard.</p>
       <p>These nine chapters follow that life: the embassy, the sheikh, the handler, the tradecraft, the court of soldiers and spies around His Highness, and the parties where the intelligence was. They run through the summer of 2006, when Israel and Hezbollah went to war and every room he sat in was talking about it. They also go back to where he started, at the very bottom of the yachting business.</p>
       <p>It tells the blood money story: a fisherman on the payroll of a sheikh's private island, killed in a net fishing accident, left to bleed out on the beach while the security detail watched, and a death that was priced and paid for instead of investigated. It explains why a superyacht is a collection platform and why a fixer, a crew member, or a broker can be collected on as easily as an owner.</p>
 
-      <h3>Part Two: The Apprenticeship</h3>
-      <p>The Litos, a 98-foot yacht run from Florida through the Panama Canal to Acapulco. Off Belize a party of stranded VIPs is adrift at night and nobody is coming, so the author and his first officer go out on two jet skis. In Acapulco a gunfight with grenades, a few blocks from his wife, sends them home.</p>
+      <h3>Part Two: The Apprenticeship (chapters 10 to 13)</h3>
+      <p>The Motor Yacht Litos, a 98-foot yacht run from Florida through the Panama Canal to Acapulco. Off Belize a party of stranded VIPs is adrift at night and nobody is coming, so the author and his first officer go out on two jet skis. In Acapulco a gunfight with grenades, a few blocks from his wife, sends them home.</p>
       <p>The part ends in 2023 with Hurricane Otis, told hour by hour: the Litos goes down with her four crew, years after the author left her, and the search that follows runs into the owners and their insurers.</p>
 
-      <h3>Part Three: The Fixer</h3>
-      <p>Fourteen years with an Iowa family, each chapter a story told in full and then the lesson in it. It starts with the motoryacht Final Act burning off Hilton Head and the five people the author took off her.</p>
+      <h3>Part Three: The Fixer (chapters 14 to 20)</h3>
+      <p>Fourteen years with the Lauridsen family of Iowa, each chapter a story told in full and then the lesson in it. It starts with the Motor Yacht Final Act burning off Hilton Head and the five people the author took off her, working from the family's Marlow 61, the Motor Yacht ImmunoLin.</p>
       <p>Then comes the Blood Baron, an 85-foot, ten-million-dollar expedition yacht built at the Northern Marine shipyard: the handover of the build's management to Fraser Yachts, the launch in 2014 when, renamed Baaden, she capsized on national television, the National Transportation Safety Board's findings, and the lawsuit that followed.</p>
       <p>The pandemic chapter covers the family's bubble and the weaponization of religion as it reached the staff. War takes the author into Ukraine in 2022 on the family's budget, and tells the story of the 1940 letter that took his grandmother off a worker transport in Żyrardów, Poland. A recovery job runs from Los Angeles to Tel Aviv.</p>
-      <p>The part ends with How to Buy a Governor: the dinner where the family decided who the next governor of Iowa would be, thirteen million dollars behind a campaign sold to voters as grassroots, a toast to owning the White House within the decade, the Aspen ranch, and the severance envelope.</p>
+      <p>The part ends with How to Buy a Governor: the dinner where the family decided who the next governor of Iowa would be, thirteen million dollars behind Rob Sand's campaign, sold to voters as grassroots, a toast to owning the White House within the decade, the Aspen ranch, and the severance envelope.</p>
 
       <h3>Epilogue: Lock 13</h3>
       <p>The memoir ends where it began, at the lock.</p>
@@ -639,16 +642,39 @@ yaf = f"""
 
 <section aria-labelledby="yaf-two-h">
   <div class="wrap split">
-    <h2 id="yaf-two-h">Book Two: Kompromat</h2>
+    <h2 id="yaf-two-h">Book Two: Kompromat (chapters 1 to 11)</h2>
     <div class="prose">
-      <p>The second book is a handbook on physical security, network security, cybersecurity, and the honeypot, written from the perspective of the yacht captains, estate managers, private jet crews, and security professionals who protect the very wealthy.</p>
+      <p>The second book is a counterintelligence handbook on physical security, network security, cybersecurity, and the honeypot, written from the perspective of the yacht captains, estate managers, private jet crews, and security professionals who protect the very wealthy.</p>
       <p>Its eleven short chapters take one subject each: the principal, a cannon fired beside the yacht with a president aboard, the yacht, the estate, the people around the family, the marinas and hotels that put targets on show, the honeypot, the phone in your pocket, the wrench attack, and the worst hour. The lessons apply just as well to executives, decision makers, and lawyers in the corporate world.</p>
-      <p>The last chapter, The Long Game, is an insider's view of Russia's long game of influence and kompromat: how it reached the money behind the Democrat who is now governor-elect of Iowa, and how it has already paid off inside the White House today. It also contains the author's view of the long-running claim that Russia holds compromising material on Donald Trump. As a CIA asset, this is my opinion, based on my analysis: the method is one the author knows from the inside, and a scheme of that kind is not outside the realm of possibility.</p>
+      <p>The last chapter, The Long Game, covers the long game of influence and kompromat played by Russia and China: how Russian influence reached the money behind the Democrat who is now governor of Iowa, and how it has already paid off inside the White House today. It also contains the author's view of the long-running claim that Russia holds compromising material on Donald Trump. As a 25-year insider, this is my opinion, based on my analysis: the method is one the author knows from the inside, and a scheme of that kind is not outside the realm of possibility.</p>
+      <div class="actions buy-row">
+        <a class="btn buy" href="{AMAZON_YAF}" rel="noopener">Get the book on Amazon</a>
+        <span class="buy-note">On Amazon now. In bookstores in 2027.</span>
+      </div>
     </div>
   </div>
 </section>
 
-{faq_section(FAQ_YAF, "yaf-faq-h")}
+<section aria-labelledby="yaf-stands-h">
+  <div class="wrap split">
+    <h2 id="yaf-stands-h">Where the author stands</h2>
+    <div class="prose">
+      <p>Aaron Pufal's politics don't fit on a bumper sticker. He is a gun-carrying Canadian, married to an American, who owns an American business and has lived in all four corners of the earth. He is an atheist who believes in freedom of religion. He believes in free speech without limits, and he will not tolerate bigotry or dishonesty. He is a firm believer in democracy who has never cast a vote. He has never identified with a political party, and he thinks most of them are absolutely useless and dishonest. He calls himself a walking oxymoron. It shows in the book, which goes after money and power wherever he found them, on both sides of the aisle.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="yaf-author-h">
+  <div class="wrap split">
+    <h2 id="yaf-author-h">About the author</h2>
+    <div class="prose">
+      <p>Aaron Pufal is an author, podcaster, disaster relief volunteer, and the founder of the ADV Cannonball Rally. His first book, <a href="/chasing-legends/">Chasing Legends</a>, won the 2026 National Indie Excellence Award for New Non-Fiction and the International Impact Book Award for Outstanding Literary Achievement in Biographies and Memoirs. Before the microphone there were twenty-five years at sea. He has never signed an employment contract, a non-disclosure agreement, or a confidentiality agreement.</p>
+      <div class="actions"><a class="btn ghost" href="/about/">Read the full biography</a></div>
+    </div>
+  </div>
+</section>
+
+{faq_section(FAQ_YAF, "yaf-faq-h", heading="Questions about You Are Family")}
 <section aria-labelledby="yaf-details-h">
   <div class="wrap split">
     <h2 id="yaf-details-h">Book details</h2>
@@ -658,20 +684,23 @@ yaf = f"""
         <dt>Author</dt><dd><a href="/about/">Aaron Pufal</a></dd>
         <dt>Category</dt><dd>Memoir, nonfiction</dd>
         <dt>Release</dt><dd>December 2026</dd>
-        <dt>Where to buy</dt><dd><a href="{AMAZON_YAF}" rel="noopener">Amazon</a></dd>
-        <dt>Illustrations</dt><dd>131 photographs, maps, and drawings</dd>
+        <dt>Where to buy</dt><dd><a href="{AMAZON_YAF}" rel="noopener">Amazon</a> now. In bookstores in 2027.</dd>
+        <dt>Illustrations</dt><dd>More than 100 photographs, maps, and drawings</dd>
         <dt>Paperback</dt><dd>ISBN 978-1-0673773-4-2</dd>
         <dt>Hardcover</dt><dd>ISBN 978-1-0673773-5-9</dd>
         <dt>eBook</dt><dd>ISBN 978-1-0673773-6-6</dd>
         <dt>Audiobook</dt><dd>ISBN 978-1-0673773-7-3</dd>
       </dl>
+      <p class="muted small"><a href="/contact/">Media and review copy requests</a></p>
     </div>
   </div>
 </section>
 """
-page("/you-are-family/", "You Are Family: A Yacht Captain, a Fixer, and a CIA Asset | Aaron Pufal",
-     "You Are Family by Aaron Pufal: a memoir of 25 years as a yacht captain, estate manager, and fixer for billionaires and an Emirati royal family. Out now on Amazon.",
-     yaf, [PERSON, BOOK_YAF, faq_graph(FAQ_YAF), crumbs(YAF_TITLE, "/you-are-family/")], og_type="book", og_image_key="yaf")
+page("/you-are-family/", "You Are Family by Aaron Pufal | Yacht Captain and CIA Memoir",
+     "Aaron Pufal's memoir of 25 years as a superyacht captain, fixer, and CIA asset for billionaires and royalty, with a counterintelligence handbook. On Amazon.",
+     yaf, [PERSON, BOOK_YAF, faq_graph(FAQ_YAF), crumbs(YAF_TITLE, "/you-are-family/")], og_type="book", og_image_key="yaf",
+     og_title="You Are Family: A Yacht Captain, a Fixer, and a CIA Asset Inside the World of the Ultra Rich",
+     og_desc="A superyacht captain forced to spy for the CIA. Twenty-five years with billionaires and royalty. A memoir and a counterintelligence handbook in one.")
 
 # ---------------------------------------------------------------- About
 about = f"""
@@ -703,7 +732,7 @@ about = f"""
     </div>
     <div class="prose">
       <p>Before the books, Aaron spent more than two decades as a professional yacht captain for billionaires, royals, and heads of state. The work took him from Fort Lauderdale to the Middle East, where he spent two years in Dubai as captain of the yacht of a member of an Emirati royal family.</p>
-      <p>In 2011, at the helm of the Marlow 61 Immunolin off Hilton Head, South Carolina, he helped rescue five people and two dogs from the burning motor yacht Final Act. No one was hurt. <a href="https://uk.boats.com/on-the-water/fire-at-sea-crew-rescued-from-burning-boat/" rel="noopener">boats.com reported on the rescue</a>.</p>
+      <p>In 2011, at the helm of the Marlow 61 ImmunoLin off Hilton Head, South Carolina, he helped rescue five people and two dogs from the burning motor yacht Final Act. No one was hurt. <a href="https://uk.boats.com/on-the-water/fire-at-sea-crew-rescued-from-burning-boat/" rel="noopener">boats.com reported on the rescue</a>.</p>
     </div>
   </div>
 </section>
@@ -812,7 +841,7 @@ press = f"""
       <p>Aaron Pufal is the author of the award winning Chasing Legends and the memoir You Are Family. He spent 25 years at sea as a yacht captain and fixer for billionaires and royalty, founded the ADV Cannonball Rally, and holds the electric motorcycle Cannonball record.</p>
       <h3>Long</h3>
       <p>Aaron Pufal is a nonfiction author. His first book, Chasing Legends: Motorcycle Stories from the Podcast Trail, has won four independent publishing awards. His memoir, You Are Family, was released in December 2026 and is available on Amazon.</p>
-      <p>He spent 25 years as a professional yacht captain for billionaires, royals, and heads of state, including two years in Dubai as captain of the yacht of a member of an Emirati royal family. In 2011, at the helm of the Marlow 61 Immunolin, he helped rescue five people and two dogs from the burning motor yacht Final Act off Hilton Head, South Carolina.</p>
+      <p>He spent 25 years as a professional yacht captain for billionaires, royals, and heads of state, including two years in Dubai as captain of the yacht of a member of an Emirati royal family. In 2011, at the helm of the Marlow 61 ImmunoLin, he helped rescue five people and two dogs from the burning motor yacht Final Act off Hilton Head, South Carolina.</p>
       <p>He is the founder and rally master of the ADV Cannonball Rally, a coast to coast motorcycle rally, and the co-host of the ADV Cannonball Podcast. In August 2026 he rode an electric motorcycle from Manhattan to Redondo Beach in 100 hours and 17 minutes.</p>
       <p class="muted small">Both biographies may be reprinted. The full story is on the <a href="/about/">About page</a>.</p>
     </div>
@@ -838,7 +867,7 @@ press = f"""
         <dt>Status</dt><dd>Out now, released December 2026</dd>
         <dt>Where to buy</dt><dd><a href="{AMAZON_YAF}" rel="noopener">Amazon</a></dd>
         <dt>Formats</dt><dd>Paperback, hardcover, eBook, audiobook</dd>
-        <dt>Illustrations</dt><dd>131 photographs, maps, and drawings</dd>
+        <dt>Illustrations</dt><dd>More than 100 photographs, maps, and drawings</dd>
         <dt>Review copies</dt><dd><a href="/contact/">Ask Aaron</a></dd>
       </dl>
     </div>

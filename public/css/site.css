@@ -289,3 +289,7 @@ h2.kicker { font-size: 1rem; font-stretch: 100%; font-weight: 700; color: var(--
 .awards li { border-top: 0; border-left: 3px solid var(--brass); padding: .15rem 0 .15rem .9rem; margin: .65rem 0; }
 @media (max-width: 44rem) { .book.big { grid-template-columns: 1fr; } .book.big .cover { max-width: 16rem; } }
 @media (prefers-reduced-motion: reduce) { .btn, .cover.has-img { transition: none; } .btn:hover, .book > a:hover .cover.has-img { transform: none; } }
+
+.buy-row { align-items: center; }
+.buy-note { font-family: var(--sans); font-size: .95rem; font-weight: 600; color: var(--muted); }
+.prose h3.first { margin-top: 0; }
