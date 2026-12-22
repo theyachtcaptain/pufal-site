@@ -310,3 +310,8 @@ h2.kicker { font-size: 1rem; font-stretch: 100%; font-weight: 700; color: var(--
 main > section:nth-of-type(odd) .pr-letter { background: var(--bg, transparent); }
 .news-line { font-family: var(--sans); font-size: .98rem; margin: 1.4rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule, #d3d9df); }
 .pr .actions { margin-bottom: 1.6rem; }
+
+.pr-orgs-h { font-family: var(--sans); font-size: .95rem; font-weight: 700; margin: 1.6rem 0 .4rem; }
+.pr .prose ul.pr-orgs { font-family: var(--sans); font-size: .92rem; color: var(--muted); margin: 0 0 1.5rem; padding-left: 1.1rem; columns: 2; column-gap: 2rem; }
+.pr .prose ul.pr-orgs li { margin: 0 0 .3rem; break-inside: avoid; }
+@media (max-width: 36rem) { .pr .prose ul.pr-orgs { columns: 1; } }
