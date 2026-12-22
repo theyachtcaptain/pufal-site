@@ -1048,6 +1048,9 @@ pr = f"""
         <li>National Coalition Against Censorship</li>
         <li>First Amendment Coalition</li>
         <li>U.S. Press Freedom Tracker</li>
+        <li>PEN America</li>
+        <li>Committee to Protect Journalists</li>
+        <li>Freedom of the Press Foundation</li>
       </ul>
 
       <h2 id="pr-letter-h">Read the letter</h2>
