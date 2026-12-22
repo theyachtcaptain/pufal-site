@@ -411,7 +411,7 @@ home = f"""
           <a class="btn buy" href="{AMAZON_YAF}" rel="noopener">Get the book on Amazon</a>
           <a class="btn ghost" href="/you-are-family/">About the book</a>
         </div>
-        <p class="news-line"><strong>Press release, December 22, 2026:</strong> <a href="/press/you-are-family-out-worldwide/">Fraser Yachts demanded we cut them from the book. Our response is to publish.</a></p>
+        <p class="news-line"><strong>Press release, December 22, 2026:</strong> <a href="/press/you-are-family-out-worldwide/">You Are Family is out worldwide.</a></p>
       </div>
     </article>
   </div>
@@ -844,7 +844,7 @@ press = f"""
   <div class="wrap split">
     <h2 id="pr-releases-h">Press releases</h2>
     <div class="prose">
-      <p><strong>December 22, 2026.</strong> <a href="/press/you-are-family-out-worldwide/">You Are Family Is Out Worldwide. Fraser Yachts Demanded We Cut Them From It. Our Response Is to Publish.</a></p>
+      <p><strong>December 22, 2026.</strong> <a href="/press/you-are-family-out-worldwide/">You Are Family Is Out Worldwide</a></p>
     </div>
   </div>
 </section>
@@ -1006,7 +1006,7 @@ page("/404.html", "Page not found | Aaron Pufal", "That page does not exist.",
 
 # ---------------------------------------------------------------- Press release: You Are Family out worldwide
 PR_PATH = "/press/you-are-family-out-worldwide/"
-PR_TITLE = "You Are Family Is Out Worldwide. Fraser Yachts Demanded We Cut Them From It. Our Response Is to Publish."
+PR_TITLE = "You Are Family Is Out Worldwide"
 PR_PDF = "/files/holland-and-knight-fraser-yachts-letter-you-are-family-2026-11-10.pdf"
 PR_IMG = "/images/you-are-family-aaron-pufal-memoir-book-yacht-bridge.jpg"
 PR_IMG_SM = "/images/you-are-family-aaron-pufal-memoir-book-yacht-bridge-800.jpg"
@@ -1081,7 +1081,7 @@ PR_ARTICLE = {
     "description": PR_DESC,
 }
 IMAGES["prhero"] = ("you-are-family-aaron-pufal-memoir-book-yacht-bridge", "You Are Family by Aaron Pufal on the bridge of a yacht")
-page(PR_PATH, "You Are Family Out Worldwide: Fraser Yachts Letter | Aaron Pufal", PR_DESC,
+page(PR_PATH, "You Are Family Is Out Worldwide | Aaron Pufal", PR_DESC,
      pr, [PERSON, PR_ARTICLE, {"@type": "BreadcrumbList", "itemListElement": [
          {"@type": "ListItem", "position": 1, "name": "Aaron Pufal", "item": f"{SITE}/"},
          {"@type": "ListItem", "position": 2, "name": "Press", "item": f"{SITE}/press/"},
