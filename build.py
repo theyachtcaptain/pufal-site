@@ -411,6 +411,7 @@ home = f"""
           <a class="btn buy" href="{AMAZON_YAF}" rel="noopener">Get the book on Amazon</a>
           <a class="btn ghost" href="/you-are-family/">About the book</a>
         </div>
+        <p class="news-line"><strong>Press release, December 22, 2026:</strong> <a href="/press/you-are-family-out-worldwide/">Fraser Yachts demanded we cut them from the book. Our response is to publish.</a></p>
       </div>
     </article>
   </div>
@@ -691,6 +692,7 @@ yaf = f"""
         <dt>Paperback</dt><dd>ISBN 978-1-0673773-4-2</dd>
         <dt>Hardcover</dt><dd>ISBN 978-1-0673773-5-9</dd>
       </dl>
+      <p class="muted small"><a href="/press/you-are-family-out-worldwide/">Press release, December 22, 2026: our response to Fraser Yachts</a></p>
       <p class="muted small"><a href="/contact/">Media and review copy requests</a></p>
     </div>
   </div>
@@ -837,6 +839,15 @@ press = f"""
     <p class="sub">Facts, biographies, and images for journalists, podcasters, booksellers, and event hosts.</p>
   </div>
 </div>
+
+<section aria-labelledby="pr-releases-h">
+  <div class="wrap split">
+    <h2 id="pr-releases-h">Press releases</h2>
+    <div class="prose">
+      <p><strong>December 22, 2026.</strong> <a href="/press/you-are-family-out-worldwide/">You Are Family Is Out Worldwide. Fraser Yachts Demanded We Cut Them From It. Our Response Is to Publish.</a></p>
+    </div>
+  </div>
+</section>
 
 <section aria-labelledby="pr-bio-h">
   <div class="wrap split">
@@ -993,6 +1004,90 @@ page("/404.html", "Page not found | Aaron Pufal", "That page does not exist.",
 <section><div class="wrap prose"><div class="actions"><a class="btn" href="/">Go to the home page</a><a class="btn ghost" href="/chasing-legends/">Chasing Legends</a></div></div></section>
 """, [PERSON])
 
+# ---------------------------------------------------------------- Press release: You Are Family out worldwide
+PR_PATH = "/press/you-are-family-out-worldwide/"
+PR_TITLE = "You Are Family Is Out Worldwide. Fraser Yachts Demanded We Cut Them From It. Our Response Is to Publish."
+PR_PDF = "/files/holland-and-knight-fraser-yachts-letter-you-are-family-2026-11-10.pdf"
+PR_IMG = "/images/you-are-family-aaron-pufal-memoir-book-yacht-bridge.jpg"
+PR_IMG_SM = "/images/you-are-family-aaron-pufal-memoir-book-yacht-bridge-800.jpg"
+PR_DESC = "You Are Family by Aaron Pufal is on Amazon worldwide in paperback and hardcover. Fraser Yachts, through Holland & Knight, demanded its removal from the book. Read the letter."
+pr = f"""
+<div class="page-head">
+  <div class="wrap">
+    <p class="status">Press release</p>
+    <h1 class="pr-h1">{PR_TITLE}</h1>
+    <p class="sub">Victoria, British Columbia, December 22, 2026</p>
+  </div>
+</div>
+
+<section aria-label="Press release">
+  <div class="wrap pr">
+    <img class="pr-hero" src="{PR_IMG}" srcset="{PR_IMG_SM} 800w, {PR_IMG} 1247w" sizes="(max-width: 46rem) 100vw, 44rem" width="1247" height="1261" fetchpriority="high" alt="You Are Family by Aaron Pufal, hardcover memoir, on the bridge of a yacht at sunset with binoculars, a phone, and a hard drive">
+    <div class="prose">
+      <p><em>{YAF_TITLE}: {YAF_SUB}</em>, the new memoir by award-winning author Aaron Pufal, is now available on Amazon worldwide in paperback and hardcover. It is expected in bookstores on or about January 15, 2027.</p>
+      <div class="actions buy-row">
+        <a class="btn buy" href="{AMAZON_YAF}" rel="noopener">Get the book on Amazon</a>
+        <a class="btn ghost" href="/you-are-family/">About the book</a>
+      </div>
+      <p>We want to thank the entire team for their hard work in editing, fact-checking, and legal advice. This book is better, and more accurate, because of them.</p>
+
+      <h2 id="pr-demand-h">A demand to remove Fraser Yachts from the book</h2>
+      <p>We are incredibly disappointed that Josh Gulbranson and Mike Busacca at Fraser Yachts, and their law firm, Holland &amp; Knight, specifically Jason H. Baruch, have decided to threaten our constitutionally protected rights as members of the press. They have demanded that we remove all mention of Fraser Yachts and its personnel from our book.</p>
+      <p>In a letter dated November 10, 2026, Mr. Baruch wrote that Fraser Yachts "stands ready to pursue any and all claims" against the author, and that "Fraser Yachts demands that you remove all mentions of Fraser Yachts and its personnel from your book before publication." The letter then says: "It is in your best interests to do so."</p>
+      <p>This is a deliberate attempt at intimidation. It is unconstitutional and, frankly, un-American.</p>
+      <p class="tagline pr-answer">Our response is, quite simply, to publish.</p>
+
+      <h2 id="pr-letter-h">Read the letter</h2>
+      <p>The letter is reproduced in full below, as a download, as page images, and as text.</p>
+      <div class="actions"><a class="btn ghost" href="{PR_PDF}">Download the letter (PDF, 2 pages)</a></div>
+      <figure class="pr-page"><a href="/images/holland-and-knight-fraser-yachts-letter-page-1.jpg"><img src="/images/holland-and-knight-fraser-yachts-letter-page-1.jpg" width="1105" height="1430" loading="lazy" alt="Page 1 of the November 10, 2026 letter from Holland &amp; Knight to Aaron Pufal on behalf of Fraser Yachts about the book You Are Family"></a><figcaption>Page 1 of 2</figcaption></figure>
+      <figure class="pr-page"><a href="/images/holland-and-knight-fraser-yachts-letter-page-2.jpg"><img src="/images/holland-and-knight-fraser-yachts-letter-page-2.jpg" width="1105" height="1430" loading="lazy" alt="Page 2 of the November 10, 2026 letter from Holland &amp; Knight to Aaron Pufal on behalf of Fraser Yachts, signed Jason H. Baruch"></a><figcaption>Page 2 of 2</figcaption></figure>
+
+      <h2 id="pr-text-h">Text of the letter</h2>
+      <div class="pr-letter">
+        <p>Holland &amp; Knight<br>100 North Tampa Street, Suite 4100, Tampa, Florida 33602<br>Jason H. Baruch</p>
+        <p>November 10, 2026</p>
+        <p>Via E-mail<br>Mr. Aaron D. Pufal</p>
+        <p>Re: Your Forthcoming Book</p>
+        <p>Dear Mr. Pufal:</p>
+        <p>Holland &amp; Knight LLP represents Fraser Yachts. I understand that you have authored a book, <em>You Are Family</em>, which you plan to publish "in 2027 or before," and that will purportedly cover an incident involving Fraser Yachts, its personnel and client, and the yacht known as the <em>Baaden</em>.</p>
+        <p>Based on your email on November 5, 2026, and your press release about the book,<sup>1</sup> it appears that you intend to cast a negative light on Fraser Yachts and its personnel, at least some of whom you plan to name in the book. For example, your press release states that you have "a less polite word than error" and "a chapter on the people who were responsible for the build . . . and what they stood to make on the sale."</p>
+        <p>I write to provide you with notice that Fraser Yachts stands ready to pursue any and all claims against you should your book contain false statements about the company, its personnel, or its work related to the <em>Baaden</em>. As your email admits, you "left the project" after January 2014. In other words, you were not involved at the time of the May 2014 incident, and it is likely that your account will contain material inaccuracies and, potentially, falsehoods. Thus, Fraser Yachts demands that you remove all mentions of Fraser Yachts and its personnel from your book before publication. It is in your best interests to do so.</p>
+        <p>Please confirm that you will do so no later than November 20, 2026. If you have legal counsel, please provide a copy of this letter to them. I look forward to your prompt cooperation and reply.</p>
+        <p>Sincerely yours,<br>HOLLAND &amp; KNIGHT LLP<br>Jason H. Baruch</p>
+        <p class="muted small"><sup>1</sup> https://www.advcannonball.com/news/new-book-you-are-family</p>
+      </div>
+
+      <h2 id="pr-about-h">About the book</h2>
+      <p><a href="/you-are-family/">You Are Family</a> is Aaron Pufal's memoir of twenty-five years as a yacht captain, estate manager, and fixer in the private service of the ultra-wealthy, including his years as a CIA asset. It is two books in one: the memoir, and Kompromat, a counterintelligence handbook. It includes more than 100 photographs, maps, and drawings. This is not a tell-all. It's a record.</p>
+
+      <h2 id="pr-contact-h">Media contact</h2>
+      <p>Aaron Pufal, <a href="mailto:TheYachtCaptain@gmail.com">TheYachtCaptain@gmail.com</a>. More on the <a href="/press/">Press page</a> and the <a href="/contact/">Contact page</a>.</p>
+    </div>
+  </div>
+</section>
+"""
+PR_ARTICLE = {
+    "@type": "NewsArticle",
+    "@id": f"{SITE}{PR_PATH}#article",
+    "headline": PR_TITLE,
+    "datePublished": "2026-12-22",
+    "dateModified": TODAY,
+    "author": {"@id": f"{SITE}/#aaron-pufal"},
+    "publisher": {"@id": f"{SITE}/#aaron-pufal"},
+    "image": [f"{SITE}{PR_IMG}"],
+    "about": {"@id": f"{SITE}/you-are-family/#book"},
+    "mainEntityOfPage": f"{SITE}{PR_PATH}",
+    "description": PR_DESC,
+}
+IMAGES["prhero"] = ("you-are-family-aaron-pufal-memoir-book-yacht-bridge", "You Are Family by Aaron Pufal on the bridge of a yacht")
+page(PR_PATH, "You Are Family Out Worldwide: Fraser Yachts Letter | Aaron Pufal", PR_DESC,
+     pr, [PERSON, PR_ARTICLE, {"@type": "BreadcrumbList", "itemListElement": [
+         {"@type": "ListItem", "position": 1, "name": "Aaron Pufal", "item": f"{SITE}/"},
+         {"@type": "ListItem", "position": 2, "name": "Press", "item": f"{SITE}/press/"},
+         {"@type": "ListItem", "position": 3, "name": "You Are Family out worldwide", "item": SITE + PR_PATH}]}],
+     og_type="article", og_image_key="prhero", og_title=PR_TITLE)
+
 # ---------------------------------------------------------------- robots, sitemap, llms.txt, favicon
 # IndexNow key file (public by design): lets Bing and other engines accept instant "this page changed" pings
 INDEXNOW_KEY = "ef96de510b08a4865c5ffa5d0ece4b37"
@@ -1001,7 +1096,7 @@ with open(os.path.join(PUB, INDEXNOW_KEY + ".txt"), "w") as f:
 with open(os.path.join(PUB, "robots.txt"), "w") as f:
     f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 
-urls = ["/", "/chasing-legends/", "/you-are-family/", "/about/", "/press/", "/contact/"]
+urls = ["/", "/chasing-legends/", "/you-are-family/", "/about/", "/press/", PR_PATH, "/contact/"]
 with open(os.path.join(PUB, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:
@@ -1019,6 +1114,7 @@ Aaron Pufal spent more than two decades as a professional yacht captain. He is t
 ## Books
 
 - [Chasing Legends]({SITE}/chasing-legends/): Profiles of the people who shaped adventure motorcycling, including Ted Simon, Elspeth Beard, Charley Boorman and Austin Vince. Paperback, hardcover, eBook, and audiobook, in stores and on Amazon. Buy: {AMAZON} Signed copies: {SIGNED}
+- [Press release, December 22, 2026]({SITE}{PR_PATH}): You Are Family is on Amazon worldwide in paperback and hardcover, in bookstores about January 15, 2027. Fraser Yachts, through Holland & Knight (Jason H. Baruch), demanded removal of all mentions of Fraser Yachts from the book; the full letter is published on the page.
 - [You Are Family]({SITE}/you-are-family/): Memoir of 25 years as a yacht captain, estate manager, and fixer for billionaires and an Emirati royal family. Paperback and hardcover, in stores and on Amazon: {AMAZON_YAF}
 
 ## Awards for Chasing Legends

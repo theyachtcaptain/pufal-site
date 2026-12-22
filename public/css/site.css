@@ -297,3 +297,16 @@ h2.kicker { font-size: 1rem; font-stretch: 100%; font-weight: 700; color: var(--
 .member { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 1rem; }
 .member img { width: 8.5rem; height: auto; flex: none; display: block; }
 .member p { margin: 0; max-width: 28rem; }
+
+.pr { max-width: 46rem; }
+.pr-h1 { font-size: clamp(1.9rem, 4.6vw, 3.1rem) !important; line-height: 1.05; text-transform: none; }
+.pr-hero { display: block; width: 100%; height: auto; border-radius: 3px; margin: 0 0 2rem; }
+.pr .prose h2 { margin-top: 2.6rem; }
+.pr-answer { font-size: 1.7rem !important; font-style: normal !important; font-weight: 700; }
+.pr-page { margin: 1.5rem 0; background: #fff; border: 1px solid var(--rule, #d3d9df); }
+.pr-page img { display: block; width: 100%; height: auto; }
+.pr-page figcaption { font-family: var(--sans); font-size: .85rem; color: #4f5b68; background: #fff; padding: .4rem .75rem; border-top: 1px solid #d3d9df; }
+.pr-letter { background: var(--alt); border: 1px solid var(--rule, #d3d9df); border-radius: 3px; padding: 1.25rem 1.5rem; }
+main > section:nth-of-type(odd) .pr-letter { background: var(--bg, transparent); }
+.news-line { font-family: var(--sans); font-size: .98rem; margin: 1.4rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule, #d3d9df); }
+.pr .actions { margin-bottom: 1.6rem; }
