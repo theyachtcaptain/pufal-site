@@ -1047,6 +1047,7 @@ pr = f"""
         <li>The Authors Guild</li>
         <li>National Coalition Against Censorship</li>
         <li>First Amendment Coalition</li>
+        <li>U.S. Press Freedom Tracker</li>
       </ul>
 
       <h2 id="pr-letter-h">Read the letter</h2>
